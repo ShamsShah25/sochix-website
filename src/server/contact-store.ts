@@ -10,7 +10,7 @@ function getPool() {
   if (pool) return pool;
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) throw new Error("DATABASE_URL is not set");
-  pool = new pg.Pool({ connectionString, max: 3, idleTimeoutMillis: 5_000, connectionTimeoutMillis: 10_000, statement_timeout: 8_000 });
+  pool = new pg.Pool({ connectionString, max: 3, idleTimeoutMillis: 5_000, connectionTimeoutMillis: 10_000, query_timeout: 8_000 });
   pool.on("error", (e) => console.error("Idle database connection failed:", e.message));
   attachDatabasePool(pool);
   return pool;
