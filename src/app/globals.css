@@ -48,7 +48,7 @@ body { background: var(--color-paper); color: var(--color-ink); font-size: 1.062
 /* Service cards: each drawing answers the pointer in its own way */
 .capability { position: relative; padding-left: 0.9rem; }
 .capability::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.4rem; height: 0.4rem; background: currentColor; transform: rotate(45deg); opacity: 0.6; }
-.service-card svg g, .service-card svg circle { transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); transform-box: fill-box; transform-origin: center; }
+.service-card :is(.shift-a, .shift-b, .orbit, .travel, .scan, .stack-1, .stack-3) { transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); transform-box: fill-box; transform-origin: center; }
 @media (hover: hover) {
   .service-card:hover .shift-a { transform: translate(-8px, -3px); }
   .service-card:hover .shift-b { transform: translate(8px, -7px); }

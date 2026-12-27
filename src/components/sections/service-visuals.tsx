@@ -1,3 +1,4 @@
+import { MARK } from "@/components/brand/logo";
 import type { ServiceSlug } from "@/content/services";
 
 const P = { cyan: "#19c9ea", blue: "#2a38ff", violet: "#7b4dff", ink: "#0a1036" };
@@ -13,7 +14,7 @@ const art: Record<ServiceSlug, React.ReactNode> = {
         <circle cx="225" cy="86" r="3.5" fill={P.cyan} /><circle cx="238" cy="86" r="3.5" fill="#fff" opacity=".6" /><circle cx="251" cy="86" r="3.5" fill="#fff" opacity=".6" />
         <rect x="230" y="120" width="130" height="14" rx="2" fill={P.ink} /><rect x="230" y="142" width="96" height="14" rx="2" fill={P.ink} />
         <rect x="230" y="170" width="54" height="16" rx="3" fill={P.blue} />
-        <path d="M400 190 520 110M400 170 490 110M430 190 520 130" stroke={P.cyan} strokeWidth="9" /><path d="M400 110 520 190M430 110 520 170" stroke={P.violet} strokeWidth="9" />
+        <g transform="translate(424 116) scale(.86)"><path d={MARK.solid} fill={P.blue} /><path d={MARK.strands} fill={P.cyan} /></g>
       </g>
     </>
   ),
@@ -29,7 +30,7 @@ const art: Record<ServiceSlug, React.ReactNode> = {
       <circle className="orbit" cx="320" cy="120" r="66" stroke={P.cyan} strokeWidth="2.5" strokeDasharray="6 9" fill="none" />
       <g fill={P.ink} stroke="#8f9bff" strokeWidth="2.5"><rect x="150" y="46" width="62" height="40" rx="6" /><rect x="140" y="156" width="62" height="40" rx="6" /><rect x="430" y="40" width="62" height="40" rx="6" /><rect x="446" y="150" width="62" height="40" rx="6" /></g>
       <g stroke={P.cyan} strokeWidth="3" fill="none" strokeLinecap="round"><path d="M164 60h34M164 71h22" /><ellipse cx="171" cy="169" rx="13" ry="4.5" /><path d="M158 169v14c0 6 26 6 26 0v-14" /><path d="m447 66 9-13 8 8 11-15" /><path d="m466 171 7 7 14-15" /></g>
-      <circle cx="320" cy="120" r="40" fill={P.violet} /><g stroke="#fff" strokeWidth="7"><path d="m302 138 36-36" /><path d="m302 102 11 11M327 127l11 11" stroke="#9beafa" /></g>
+      <circle cx="320" cy="120" r="40" fill={P.blue} /><g transform="translate(302.0 100.0) scale(0.4)"><path d={MARK.solid} fill="#fff" /><path d={MARK.strands} fill={P.cyan} /></g>
     </>
   ),
   "ai-automation": (
@@ -37,7 +38,7 @@ const art: Record<ServiceSlug, React.ReactNode> = {
       <g fill="none" stroke={P.ink} strokeWidth="3"><path d="M128 124h70M288 124h30c30 0 20-58 52-58h30M288 124h30c30 0 20 58 52 58h30M490 66h60M490 182h60" /></g>
       <g className="travel" fill={P.blue}><circle cx="160" cy="124" r="7" /><circle cx="358" cy="72" r="7" /><circle cx="358" cy="176" r="7" /></g>
       <rect x="66" y="94" width="66" height="60" rx="8" fill="#fff" /><path d="m80 112 19 15 19-15M80 112h38v25H80z" stroke={P.ink} strokeWidth="3" fill="none" />
-      <rect x="198" y="88" width="90" height="72" rx="8" fill={P.ink} /><g stroke={P.cyan} strokeWidth="6"><path d="m228 139 30-30" /><path d="m228 109 9 9M249 130l9 9" stroke="#fff" /></g>
+      <rect x="198" y="88" width="90" height="72" rx="8" fill={P.ink} /><g transform="translate(225.9 105.0) scale(0.38)"><path d={MARK.solid} fill="#fff" /><path d={MARK.strands} fill={P.cyan} /></g>
       <rect x="400" y="38" width="90" height="56" rx="8" fill={P.blue} /><circle cx="426" cy="60" r="7" fill="#fff" /><path d="M414 80c2-13 22-13 24 0" fill="#fff" /><path d="M450 60h26M450 73h18" stroke="#fff" strokeWidth="4" />
       <rect x="400" y="154" width="90" height="56" rx="8" fill={P.violet} /><path d="M418 192v-10M434 192v-22M450 192v-15M466 192v-28" stroke="#fff" strokeWidth="7" />
       <g fill="#fff"><rect x="550" y="44" width="44" height="44" rx="22" /><rect x="550" y="160" width="44" height="44" rx="22" /></g><path d="m562 66 7 7 13-14M562 182l7 7 13-14" stroke={P.ink} strokeWidth="3.5" fill="none" />

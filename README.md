@@ -81,7 +81,11 @@ db               Database setup
 
 ## Brand
 
-The X is woven from two ribbons, technology and intelligence, with seven strands each, one for every service. The logo is the same weave at its smallest. After changing the hero or the mark, run `scripts/brand-images.py` to rebuild the share image, logo and touch icon.
+The X is one solid bar (technology) crossed by a split bar (intelligence), with one strand over and one under. The hero artwork is the same idea at large scale, with seven strands for the seven services.
+
+- Logo files: `public/brand` (SVG). Use `color` on light backgrounds and `on-dark` on dark ones.
+- Browser tab icon: `src/app/icon.svg`, drawn with wider gaps so it stays clear at 16 pixels.
+- Share image: run `scripts/brand-images.py` after changing the hero or logo.
 
 ## Maintenance
 
