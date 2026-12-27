@@ -4,7 +4,7 @@ import { services } from "@/content/services";
 import { founder, site } from "@/content/site";
 import { homeData, pageData, serviceData, servicesData, toJsonLd } from "@/lib/structured-data";
 import { whatsappUrl } from "@/lib/whatsapp";
-import { ORBIT_FRAMES, TURNABLE } from "@/content/art";
+import { ORBIT_FRAMES } from "@/content/art";
 import { serviceLinks } from "@/content/service-links";
 
 type Node = { "@type": string; "@id": string; [key: string]: unknown };
@@ -44,10 +44,10 @@ describe("page texts", () => {
     for (const s of services) for (const r of s.related) { expect(r).not.toBe(s.slug); expect(services.some((x) => x.slug === r)).toBe(true); }
   });
   it("menus list the same services as the pages", () => expect(serviceLinks.map((s) => [s.slug, s.title])).toEqual(services.map((s) => [s.slug, s.title])));
-  it("every service has its share image and its camera angles", () => {
+  it("every service has its share image and all of its camera angles", () => {
     for (const { slug } of services) {
       expect(existsSync(`public/og/${slug}.jpg`), slug).toBe(true);
-      if (TURNABLE.includes(slug)) for (let i = 0; i < ORBIT_FRAMES; i++) expect(existsSync(`public/orbit/${slug}/${String(i).padStart(2, "0")}.webp`), `${slug} ${i}`).toBe(true);
+      for (let i = 0; i < ORBIT_FRAMES; i++) expect(existsSync(`public/orbit/${slug}/${String(i).padStart(2, "0")}.webp`), `${slug} ${i}`).toBe(true);
     }
   });
   it("the founder photo exists", () => expect(existsSync(`public${founder.photo}`)).toBe(true));

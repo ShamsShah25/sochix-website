@@ -15,5 +15,3 @@ export const art: Record<ServiceSlug, StaticImageData> = {
 };
 /** Still frames in public/orbit/[slug], from the camera's left to its right. */
 export const ORBIT_FRAMES = 11;
-/** Services whose camera angles are rendered. The others show their still image. */
-export const TURNABLE: readonly string[] = ["web-development", "mobile-app-development", "agentic-ai", "business-automation"];

@@ -2,7 +2,7 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ORBIT_FRAMES, TURNABLE } from "@/content/art";
+import { ORBIT_FRAMES } from "@/content/art";
 
 type Props = { slug: string; still: StaticImageData; alt: string; sizes: string; className?: string; preload?: boolean; /** Loads when idle and reacts to the whole page, instead of waiting for the pointer to arrive. */ eager?: boolean };
 
@@ -21,7 +21,7 @@ export function Orbit({ slug, still, alt, sizes, className = "", preload = false
     const el = box.current!, view = canvas.current!;
     const area: HTMLElement = eager ? el : (el.closest<HTMLElement>("[data-orbit-area]") ?? el);
     const save = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    if (save || !TURNABLE.includes(slug) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (save || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (!eager && !mouse) return;
     let frames: HTMLImageElement[] | null = null, stopped = false, raf = 0, at = MIDDLE, to = MIDDLE, drawn = -1, grab: { x: number; at: number } | null = null;
