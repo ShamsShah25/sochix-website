@@ -1,11 +1,17 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/content/site";
+import { photos } from "@/content/photos";
+import { services } from "@/content/services";
+import { founder, site } from "@/content/site";
 
-/** Add new public pages here, or map over content (services, case studies, posts) as the site grows. */
+/** Change this date when the text of these pages changes. Search engines ignore dates that move on every build. */
+const UPDATED = "2026-12-27";
+/** The sitemap is XML, so "&" in photo addresses has to be escaped. */
+const image = (src: string) => src.replace(/&/g, "&amp;");
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
   return [
-    { url: `${site.url}/`, lastModified, changeFrequency: "monthly", priority: 1 },
-    { url: `${site.url}/privacy`, lastModified, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${site.url}/`, lastModified: UPDATED, images: [site.url + founder.photo] },
+    ...services.map((s) => ({ url: `${site.url}/services/${s.slug}`, lastModified: UPDATED, images: [image(photos[s.slug].src)] })),
+    { url: `${site.url}/privacy`, lastModified: UPDATED },
   ];
 }

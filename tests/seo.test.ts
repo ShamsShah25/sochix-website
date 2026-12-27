@@ -1,27 +1,36 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { faq } from "@/content/faq";
 import { services } from "@/content/services";
-import { site } from "@/content/site";
-import { structuredData, toJsonLd } from "@/lib/structured-data";
+import { founder, site } from "@/content/site";
+import { homeData, serviceData, toJsonLd } from "@/lib/structured-data";
 
 type Node = { "@type": string; "@id": string; [key: string]: unknown };
+const pages = [homeData(), ...services.map(serviceData)].map((d) => d["@graph"] as Node[]);
 
 describe("structured data", () => {
-  const graph = structuredData()["@graph"] as unknown as Node[];
-  it("describes the company, founder, site, every service and the FAQ", () => {
-    const count = (t: string) => graph.filter((n) => n["@type"] === t).length;
-    expect([count("Organization"), count("Person"), count("WebSite"), count("Service"), count("FAQPage")]).toEqual([1, 1, 1, services.length, 1]);
+  it("only references nodes that exist on the same page", () => {
+    for (const graph of pages) {
+      const ids = new Set(graph.map((n) => n["@id"]));
+      for (const [, id] of JSON.stringify(graph).matchAll(/\{"@id":"([^"]+)"\}/g)) expect(ids.has(id), id).toBe(true);
+    }
   });
-  it("only references nodes that exist", () => {
-    const ids = new Set(graph.map((n) => n["@id"]));
-    for (const [, id] of JSON.stringify(graph).matchAll(/\{"@id":"([^"]+)"\}/g)) expect(ids.has(id), id).toBe(true);
+  it("lists every service on the home page and describes each on its own page", () => {
+    expect((pages[0].find((n) => n["@type"] === "ItemList")!.itemListElement as unknown[]).length).toBe(7);
+    for (const graph of pages.slice(1)) for (const type of ["Service", "BreadcrumbList", "FAQPage"]) expect(graph.filter((n) => n["@type"] === type).length).toBe(1);
   });
   it("can't close its script tag", () => expect(toJsonLd({ a: "</script>" })).not.toContain("</script>"));
-  it("contains no ratings, reviews or prices", () => expect(JSON.stringify(graph)).not.toMatch(/aggregateRating|"Review"|"price"/));
+  it("contains no ratings, reviews or prices", () => expect(JSON.stringify(pages)).not.toMatch(/aggregateRating|"Review"|"price"/));
 });
 
-it("title and description fit search results", () => {
-  expect(site.title.length).toBeLessThanOrEqual(60);
-  expect(site.description.length).toBeLessThanOrEqual(160);
-  expect(new Set(faq.map((f) => f.q)).size).toBe(faq.length);
+describe("page texts", () => {
+  const all = [{ title: site.title, description: site.description }, ...services.map((s) => ({ title: `${s.metaTitle} | SochiX`, description: s.metaDescription }))];
+  it("fit search results and are unique", () => {
+    for (const p of all) { expect(p.title.length, p.title).toBeLessThanOrEqual(60); expect(p.description.length, p.description).toBeLessThanOrEqual(160); expect(p.description.length, p.description).toBeGreaterThan(110); }
+    expect(new Set(all.map((p) => p.title)).size).toBe(all.length);
+    expect(new Set(all.map((p) => p.description)).size).toBe(all.length);
+  });
+  it("related services exist and never point to themselves", () => {
+    for (const s of services) for (const r of s.related) { expect(r).not.toBe(s.slug); expect(services.some((x) => x.slug === r)).toBe(true); }
+  });
+  it("the founder photo exists", () => expect(existsSync(`public${founder.photo}`)).toBe(true));
 });

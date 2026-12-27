@@ -5,11 +5,11 @@ import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } fro
 import { LIMITS, SERVICE_OPTIONS, validateContact, type ContactErrors, type ContactField } from "@/lib/contact";
 
 const FIELDS: ContactField[] = ["name", "email", "company", "service", "message"];
-const control = "mt-2 block w-full rounded-md border border-ink/50 bg-white px-4 py-3 text-base text-ink aria-invalid:border-2 aria-invalid:border-danger";
+const control = "mt-1.5 block w-full rounded-md border border-ink/50 bg-white px-3.5 py-2.5 text-base text-ink aria-invalid:border-2 aria-invalid:border-danger";
 
 const noSubscription = () => () => {};
 
-export function ContactForm() {
+export function ContactForm({ service = "" }: { service?: string }) {
   const [errors, setErrors] = useState<ContactErrors>({});
   const [failure, setFailure] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
@@ -60,7 +60,7 @@ export function ContactForm() {
     return (
       <LazyMotion features={domAnimation} strict>
         <m.div initial={{ opacity: 0, y: reduce ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0 : 0.3 }}
-          role="status" className="self-start rounded-2xl bg-white p-8 shadow-2xl shadow-ink/40 text-ink sm:p-12">
+          role="status" className="self-start rounded-lg bg-white p-7 text-ink sm:p-12">
           <h3 ref={done} tabIndex={-1} className="text-h3 outline-none">Message received</h3>
           <p className="mt-3 max-w-[48ch] text-slate">Thank you. We&apos;ve saved your message and will reply to the email address you gave us.</p>
           <button type="button" onClick={() => { openedAt.current = performance.now(); setState("idle"); }}
@@ -80,23 +80,23 @@ export function ContactForm() {
   const label = "font-semibold";
 
   return (
-    <form ref={form} onSubmit={submit} noValidate method="post" aria-labelledby="contact-title" className="grid gap-6 rounded-2xl bg-white p-6 shadow-2xl shadow-ink/40 text-ink self-start sm:grid-cols-2 sm:p-10">
+    <form ref={form} onSubmit={submit} noValidate method="post" aria-labelledby="contact-title" className="grid gap-4 rounded-lg bg-white p-5 text-ink self-start sm:grid-cols-2 sm:gap-5 sm:p-8">
       <div><label htmlFor="name" className={label}>Name</label><input {...field("name")} autoComplete="name" required maxLength={LIMITS.name} />{error("name")}</div>
       <div><label htmlFor="email" className={label}>Email</label><input {...field("email")} type="email" autoComplete="email" required maxLength={LIMITS.email} />{error("email")}</div>
       <div><label htmlFor="company" className={label}>Company <span className="font-normal text-slate">(optional)</span></label><input {...field("company")} autoComplete="organization" maxLength={LIMITS.company} />{error("company")}</div>
       <div>
         <label htmlFor="service" className={label}>Service required</label>
-        <select {...field("service")} required defaultValue="">
+        <select {...field("service")} required defaultValue={service}>
           <option value="" disabled>Choose a service</option>
           {SERVICE_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
         {error("service")}
       </div>
-      <div className="sm:col-span-2"><label htmlFor="message" className={label}>Project description</label><textarea {...field("message")} rows={6} required maxLength={LIMITS.message} />{error("message")}</div>
+      <div className="sm:col-span-2"><label htmlFor="message" className={label}>Project description</label><textarea {...field("message")} rows={4} required maxLength={LIMITS.message} />{error("message")}</div>
       {/* Hidden from people. Bots that fill every field give themselves away. */}
       <div className="absolute -left-[9999px]" aria-hidden="true"><label htmlFor="website">Leave this empty</label><input id="website" name="website" tabIndex={-1} autoComplete="off" /></div>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 sm:col-span-2">
-        <button type="submit" disabled={!ready || state === "sending"} className="min-h-12 rounded-md bg-electric px-7 font-semibold text-white transition-colors hover:bg-ink disabled:cursor-progress disabled:bg-slate">
+        <button type="submit" disabled={!ready || state === "sending"} className="min-h-12 rounded-md max-sm:w-full bg-electric px-7 font-semibold text-white transition-colors hover:bg-ink disabled:cursor-progress disabled:bg-slate">
           {state === "sending" ? "Sending…" : "Send message"}
         </button>
         <p className="text-[0.9375rem] text-slate">We use your details only to reply. <a href="/privacy" className="underline underline-offset-2 hover:no-underline">Privacy policy</a></p>

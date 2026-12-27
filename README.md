@@ -2,7 +2,7 @@
 
 The landing page for [SochiX](https://sochix.vercel.app), a technology, AI and automation agency from Pakistan.
 
-Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Lucide icons, Motion and three.js. Contact messages are stored in Postgres (Neon).
+Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Lucide icons and Motion. Contact messages are stored in Postgres (Neon).
 
 ## Run it locally
 
@@ -58,11 +58,10 @@ select created_at, name, email, company, service, message from contact_messages 
 | --- | --- |
 | Company description, founder bio, social links | `src/content/site.ts` |
 | Menu | `src/content/site-nav.ts` |
-| Services | `src/content/services.ts` |
+| Services: cards, pages, questions and search texts | `src/content/services.ts` |
 | Process steps | `src/content/approach.ts` |
-| Questions and answers | `src/content/faq.ts` |
 | Founder photo | Replace `public/founder.jpg` (portrait, about 1200 × 1500) |
-| 3D artwork | `src/three`, then rebuild the images (see below) |
+| Photos | `src/content/photos.ts` (Unsplash photo id and focus point) |
 | Colours and type | `src/app/globals.css` |
 
 These files also feed the structured data, sitemap and `llms.txt`, so the facts stay the same everywhere.
@@ -74,28 +73,19 @@ src/app          Pages, contact API, sitemap, robots, llms.txt, share images
 src/content      All text, as typed data
 src/components   sections/ (page sections), brand/ (logo and weave), ui/ (shared parts)
 src/lib          Form rules, structured data, weave geometry
-src/three        3D logo, hero scene, materials and service objects
-src/art          Finished 3D images
 src/server       Database and email code. Never reaches the browser
 db               Database setup
 ```
 
-**To grow the site:** each service already has a `slug`, so `/services/[slug]` pages can read the same data. Add case studies or posts as new files in `src/content`, give them routes in `src/app`, and list them in `src/app/sitemap.ts`. Client dashboards will need sign-in, so give them their own route group and block it in `src/app/robots.ts`.
+**To grow the site:** add a service to `src/content/services.ts` and its card, page, sitemap entry and structured data follow. Add case studies or posts as new files in `src/content`, give them routes in `src/app`, and list them in `src/app/sitemap.ts`. Client dashboards will need sign-in, so give them their own route group and block it in `src/app/robots.ts`.
 
 ## Brand
 
-The X is one solid bar (technology) crossed by a split bar (intelligence), with one strand over and one under. The hero shows the same logo as a 3D sculpture.
-
-**How the 3D works:** visitors first get a finished image, so the page opens fast. When the browser is idle, a live version takes over in the hero, turns slowly and follows the mouse. People who ask for reduced motion or data saving, and devices without a graphics chip, keep the image. The service, process and contact artwork is always an image. To rebuild the images:
-
-```bash
-npx vite build -c scripts/art/vite.config.mts
-python3 scripts/art/render.py
-```
+The X is one solid bar (technology) crossed by a split bar (intelligence), with one strand over and one under. **Photos** come from [Unsplash](https://unsplash.com/license), free for commercial use without credit. Next.js resizes them and serves AVIF or WebP from this site. The dashboard on the hero laptop and the small panels on three cards are drawings in `src/components`, and they show example data.
 
 - Logo files: `public/brand` (SVG). Use `color` on light backgrounds and `on-dark` on dark ones.
 - Browser tab icon: `src/app/icon.svg`, drawn with wider gaps so it stays clear at 16 pixels.
-- Share image: run `scripts/brand-images.py` after changing the hero or logo.
+- Share image: run `scripts/brand-images.py` after changing the logo or headline.
 
 ## Maintenance
 

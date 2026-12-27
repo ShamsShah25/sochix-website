@@ -19,7 +19,11 @@ const csp = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"] },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/photo-**" }],
+    minimumCacheTTL: 2_678_400, // 31 days: these photos never change
+  },
   turbopack: { rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } } },
   // The first address of the site. Old links and search results move to the new one.
   async redirects() {

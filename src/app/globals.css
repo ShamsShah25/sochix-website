@@ -1,53 +1,49 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f2f4fc;
+  --color-paper: #f6f7fb;
   --color-mist: #dde3fa;
   --color-ink: #0a1036;
   --color-slate: #464e76;
   --color-electric: #2a38ff;
-  --color-violet: #7b4dff;
   --color-cyan: #19c9ea;
   --color-danger: #b3142b;
   --font-sans: var(--font-host), ui-sans-serif, system-ui, sans-serif;
   --breakpoint-xs: 22.5rem;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
-body { background: var(--color-paper); color: var(--color-ink); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+body { background: var(--color-paper); color: var(--color-ink); font-size: 1rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
 :focus-visible { outline: 3px solid var(--color-electric); outline-offset: 3px; }
-.bg-electric :focus-visible, .bg-ink :focus-visible { outline-color: #fff; }
-.bg-electric form :focus-visible, .bg-electric [role="status"] :focus-visible { outline-color: var(--color-electric); }
+.bg-ink :focus-visible { outline-color: #fff; }
+.bg-ink form :focus-visible, .bg-ink [role="status"] :focus-visible { outline-color: var(--color-electric); }
 ::selection { background: var(--color-cyan); color: var(--color-ink); }
 
-@utility shell { width: 100%; max-width: 82rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
-@utility section { padding-block: clamp(5rem, 10vw, 9rem); }
-@utility text-display { font-size: clamp(2.625rem, 1.3rem + 5vw, 5.75rem); line-height: 0.98; letter-spacing: -0.035em; font-weight: 650; text-wrap: balance; }
-@utility text-h2 { font-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.75rem); line-height: 1.04; letter-spacing: -0.035em; font-weight: 640; text-wrap: balance; }
-@utility text-h3 { font-size: clamp(1.375rem, 1.25rem + 0.5vw, 1.75rem); line-height: 1.2; letter-spacing: -0.02em; font-weight: 620; }
-@utility text-lead { font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem); line-height: 1.5; }
+@utility shell { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+@utility section { padding-block: clamp(3.25rem, 7vw, 6rem); }
+@utility text-display { font-size: clamp(2.25rem, 1.5rem + 3.3vw, 4.25rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 640; text-wrap: balance; }
+@utility text-h2 { font-size: clamp(1.75rem, 1.45rem + 1.4vw, 2.75rem); line-height: 1.1; letter-spacing: -0.028em; font-weight: 630; text-wrap: balance; }
+@utility text-h3 { font-size: clamp(1.125rem, 1.07rem + 0.25vw, 1.3125rem); line-height: 1.25; letter-spacing: -0.012em; font-weight: 620; }
+@utility text-lead { font-size: clamp(1.0625rem, 1.02rem + 0.22vw, 1.25rem); line-height: 1.5; }
 
 .nav-link { background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.85em) / 0 2px no-repeat; transition: background-size 0.2s; }
 .nav-link:hover { background-size: 100% 2px; }
 
-/* Hero: a pale studio with the 3D logo. Below the text on small screens, beside it on large ones. */
-.hero { background: radial-gradient(60rem 42rem at 78% 38%, #fff, transparent 70%), linear-gradient(var(--color-paper) 55%, var(--color-mist)); }
-.hero-stage { position: relative; width: min(100%, 38rem); aspect-ratio: 5 / 4; margin: 1.5rem auto 0; }
-@media (min-width: 64rem) { .hero-stage { position: absolute; margin: 0; width: clamp(38rem, 56vw, 56rem); right: max(-6.5rem, calc(50% - 52rem)); top: 50%; transform: translateY(-50%); } }
+/* Shows the laptop part of the hero photo: 600 of its 1200 units, from 300 across and 165 or 160 down. */
+.hero-photo { width: 200%; left: -50%; top: -37.5%; }
+@media (min-width: 64rem) { .hero-photo { top: -33%; } }
 
-/* Service cards lean towards the mouse, and the artwork floats in front of them */
-.tilt { perspective: 1100px; }
-.tilt-card { transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s; box-shadow: 0 30px 50px -36px rgb(10 16 54 / 0.45); }
-.card-art { transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
-@media (hover: hover) {
-  .tilt:hover .tilt-card { box-shadow: 0 50px 70px -40px rgb(10 16 54 / 0.6); }
-  .tilt:hover .card-art { transform: translateZ(46px); }
+.photo { filter: saturate(0.72) contrast(1.03); }
+
+/* Content eases in as it scrolls into view. Browsers without this feature just show it. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
 }
-.capability { position: relative; padding-left: 0.9rem; }
-.capability::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.4rem; height: 0.4rem; background: currentColor; transform: rotate(45deg); opacity: 0.6; }
+@keyframes reveal { from { opacity: 0.001; transform: translateY(18px); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .tilt-card, .tilt:hover .card-art { transform: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

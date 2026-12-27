@@ -25,7 +25,7 @@ export function MobileMenu() {
   return (
     <div className="lg:hidden">
       <button ref={button} type="button" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}
-        className="grid size-11 place-items-center rounded-md hover:bg-ink/5">
+        className="-mr-2 grid size-11 place-items-center rounded-md hover:bg-ink/5">
         {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
       </button>
@@ -35,9 +35,9 @@ export function MobileMenu() {
             <m.nav id="mobile-menu" aria-label="Mobile" initial={{ opacity: 0, y: reduce ? 0 : -8 }} animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.18 }}
               className="absolute inset-x-0 top-full border-b border-ink/10 bg-paper shadow-lg shadow-ink/10">
-              <ul className="shell divide-y divide-ink/10 py-2">
+              <ul className="shell py-3">
                 {nav.map((n) => (
-                  <li key={n.href}><a href={n.href} onClick={() => setOpen(false)} className="flex min-h-14 items-center text-xl font-semibold">{n.label}</a></li>
+                  <li key={n.href} className="border-b border-ink/10 last:border-0"><a href={n.href} onClick={() => setOpen(false)} className="flex min-h-13 items-center text-lg font-semibold">{n.label}</a></li>
                 ))}
               </ul>
             </m.nav>
