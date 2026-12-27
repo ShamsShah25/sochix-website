@@ -1,3 +1,5 @@
+import Image from "next/image";
+import art from "@/art/approach.webp";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { approach } from "@/content/approach";
 import { weave } from "@/lib/weave";
@@ -9,25 +11,17 @@ export function Approach() {
         <SectionHeading id="approach-title" title="Our approach" light>
           Every project follows the same four steps, whether it&apos;s a one-page website or a custom platform.
         </SectionHeading>
-        <ol className="mt-14 grid gap-y-12 lg:mt-20 lg:grid-cols-4 lg:gap-y-0">
+        <Image src={art} alt="" sizes="82rem" className="mt-16 hidden h-auto w-full lg:block" />
+        <ol className="mt-14 grid gap-y-12 lg:mt-2 lg:grid-cols-4 lg:gap-y-0">
           {approach.map((step, i) => (
             <li key={step.title} className="relative pl-24 lg:pl-0">
-              {/* Strands gather step by step: loose at the start, one solid band at delivery. */}
-              <div aria-hidden="true" className="absolute inset-y-0 left-0 w-14 max-lg:-bottom-12 lg:relative lg:h-28 lg:w-full">
-                {weave.intelligenceColors.map((c, k) => {
-                  const gap = [15, 10, 6.5, 4][i], next = [10, 6.5, 4, 4][i];
-                  const o = k - 3;
-                  return (
-                    <span key={c}>
-                      <svg className="absolute inset-0 hidden h-full w-full lg:block" viewBox="0 0 100 112" preserveAspectRatio="none" fill="none">
-                        <path d={`M0 ${56 + o * gap}H62C82 ${56 + o * gap} 82 ${56 + o * next} 100 ${56 + o * next}`} stroke={c} strokeWidth="4.5" vectorEffect="non-scaling-stroke" />
-                      </svg>
-                      <span className="absolute inset-y-0 w-[3px] lg:hidden" style={{ background: c, left: `${28 + o * [8, 6, 4.5, 3][i]}px` }} />
-                    </span>
-                  );
-                })}
+              {/* On small screens the strands run down the side: loose at the start, one band at delivery. */}
+              <div aria-hidden="true" className="absolute inset-y-0 -bottom-12 left-0 w-14 lg:hidden">
+                {weave.intelligenceColors.map((c, k) => (
+                  <span key={c} className="absolute inset-y-0 w-1 rounded-full" style={{ background: `linear-gradient(90deg, color-mix(in oklab, ${c}, white 35%), ${c} 45%, color-mix(in oklab, ${c}, black 45%))`, left: `${26 + (k - 3) * [8, 6, 4.8, 3.6][i]}px` }} />
+                ))}
               </div>
-              <div className="lg:mt-8 lg:pr-8">
+              <div className="lg:mt-4 lg:pr-8">
                 <p className="text-lead font-semibold text-cyan" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-1 text-h3">{step.title}</h3>
                 <p className="mt-2 max-w-[30ch] text-white/80">{step.text}</p>

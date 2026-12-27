@@ -14,8 +14,8 @@ with sync_playwright() as p:
     page.goto(sys.argv[1])
     page.add_style_tag(content="""
       header, main > :not(#home), footer, #home p, #home a { display: none !important }
-      #home { height: 630px } #home .shell { padding: 170px 64px 0 } #home h1 { font-size: 78px }
-      .hero-band { --s: 760px !important } .hero-weave { left: 83% !important; bottom: 20px !important }
+      #home { height: 630px } #home .shell { padding: 176px 64px 0 !important } #home h1 { font-size: 74px }
+      .hero-stage { width: 760px !important; right: -120px !important; left: auto !important; top: 50% !important; position: absolute !important; margin: 0 !important; transform: translateY(-50%) !important }
       #og { position: absolute; left: 64px; top: 64px }
       #og svg { height: 52px }""")
     page.evaluate("m => document.querySelector('#home').insertAdjacentHTML('beforeend', `<div id='og'>${m}</div>`)", logo)

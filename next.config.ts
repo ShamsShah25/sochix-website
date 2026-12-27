@@ -21,6 +21,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"] },
   turbopack: { rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } } },
+  // The first address of the site. Old links and search results move to the new one.
+  async redirects() {
+    return [{ source: "/:path*", has: [{ type: "host", value: "sochix-website.vercel.app" }], destination: "https://sochix.vercel.app/:path*", permanent: true }];
+  },
   async headers() {
     return [
       {

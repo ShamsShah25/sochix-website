@@ -1,8 +1,8 @@
 # SochiX website
 
-The landing page for [SochiX](https://sochix-website.vercel.app), a technology, AI and automation agency from Pakistan.
+The landing page for [SochiX](https://sochix.vercel.app), a technology, AI and automation agency from Pakistan.
 
-Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Lucide icons and Motion. Contact messages are stored in Postgres (Neon).
+Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Lucide icons, Motion and three.js. Contact messages are stored in Postgres (Neon).
 
 ## Run it locally
 
@@ -62,6 +62,7 @@ select created_at, name, email, company, service, message from contact_messages 
 | Process steps | `src/content/approach.ts` |
 | Questions and answers | `src/content/faq.ts` |
 | Founder photo | Replace `public/founder.jpg` (portrait, about 1200 × 1500) |
+| 3D artwork | `src/three`, then rebuild the images (see below) |
 | Colours and type | `src/app/globals.css` |
 
 These files also feed the structured data, sitemap and `llms.txt`, so the facts stay the same everywhere.
@@ -73,6 +74,8 @@ src/app          Pages, contact API, sitemap, robots, llms.txt, share images
 src/content      All text, as typed data
 src/components   sections/ (page sections), brand/ (logo and weave), ui/ (shared parts)
 src/lib          Form rules, structured data, weave geometry
+src/three        3D logo, hero scene, materials and service objects
+src/art          Finished 3D images
 src/server       Database and email code. Never reaches the browser
 db               Database setup
 ```
@@ -81,7 +84,14 @@ db               Database setup
 
 ## Brand
 
-The X is one solid bar (technology) crossed by a split bar (intelligence), with one strand over and one under. The hero artwork is the same idea at large scale, with seven strands for the seven services.
+The X is one solid bar (technology) crossed by a split bar (intelligence), with one strand over and one under. The hero shows the same logo as a 3D sculpture.
+
+**How the 3D works:** visitors first get a finished image, so the page opens fast. When the browser is idle, a live version takes over in the hero, turns slowly and follows the mouse. People who ask for reduced motion or data saving, and devices without a graphics chip, keep the image. The service, process and contact artwork is always an image. To rebuild the images:
+
+```bash
+npx vite build -c scripts/art/vite.config.mts
+python3 scripts/art/render.py
+```
 
 - Logo files: `public/brand` (SVG). Use `color` on light backgrounds and `on-dark` on dark ones.
 - Browser tab icon: `src/app/icon.svg`, drawn with wider gaps so it stays clear at 16 pixels.

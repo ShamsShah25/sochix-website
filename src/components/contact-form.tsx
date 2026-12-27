@@ -60,7 +60,7 @@ export function ContactForm() {
     return (
       <LazyMotion features={domAnimation} strict>
         <m.div initial={{ opacity: 0, y: reduce ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0 : 0.3 }}
-          role="status" className="self-start rounded-lg bg-white p-8 text-ink sm:p-12">
+          role="status" className="self-start rounded-2xl bg-white p-8 shadow-2xl shadow-ink/40 text-ink sm:p-12">
           <h3 ref={done} tabIndex={-1} className="text-h3 outline-none">Message received</h3>
           <p className="mt-3 max-w-[48ch] text-slate">Thank you. We&apos;ve saved your message and will reply to the email address you gave us.</p>
           <button type="button" onClick={() => { openedAt.current = performance.now(); setState("idle"); }}
@@ -80,7 +80,7 @@ export function ContactForm() {
   const label = "font-semibold";
 
   return (
-    <form ref={form} onSubmit={submit} noValidate method="post" aria-labelledby="contact-title" className="grid gap-6 rounded-lg bg-white p-6 text-ink sm:grid-cols-2 sm:p-10">
+    <form ref={form} onSubmit={submit} noValidate method="post" aria-labelledby="contact-title" className="grid gap-6 rounded-2xl bg-white p-6 shadow-2xl shadow-ink/40 text-ink self-start sm:grid-cols-2 sm:p-10">
       <div><label htmlFor="name" className={label}>Name</label><input {...field("name")} autoComplete="name" required maxLength={LIMITS.name} />{error("name")}</div>
       <div><label htmlFor="email" className={label}>Email</label><input {...field("email")} type="email" autoComplete="email" required maxLength={LIMITS.email} />{error("email")}</div>
       <div><label htmlFor="company" className={label}>Company <span className="font-normal text-slate">(optional)</span></label><input {...field("company")} autoComplete="organization" maxLength={LIMITS.company} />{error("company")}</div>
