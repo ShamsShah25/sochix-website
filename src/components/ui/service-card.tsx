@@ -14,8 +14,8 @@ export function ServiceCard({ service, sizes, className = "", level: Heading = "
       <Heading className="mt-4 text-h3">{service.title}</Heading>
       <p className="mt-1 text-slate">{service.description}</p>
       {/* The link covers the whole card, so the photo is clickable too. */}
-      <Link href={`/services/${service.slug}`} prefetch={false} aria-label={`Explore ${service.title}`} className="mt-2 inline-flex min-h-8 items-center gap-1 text-[0.9375rem] font-semibold text-electric after:absolute after:inset-0">
-        Explore Service <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+      <Link href={`/services/${service.slug}`} prefetch={false} className="mt-2 inline-flex min-h-8 items-center gap-1 text-[0.9375rem] font-semibold text-electric after:absolute after:inset-0">
+        <span>Explore Service<span className="sr-only">: {service.title}</span></span> <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
       </Link>
     </li>
   );

@@ -23,6 +23,16 @@ With your own domain you can use a **Domain** property instead and verify it wit
 3. Or add the site by hand, copy the `content` value of the `msvalidate.01` tag, add it in Vercel as `BING_SITE_VERIFICATION`, redeploy and verify.
 4. Submit `https://your-address/sitemap.xml` under **Sitemaps**.
 
+## IndexNow (Bing, Yandex and others)
+
+`public/acc34c5b94b8824a0edddb16bf7613fa.txt` proves ownership to IndexNow. After changing a page, open this address with the page's URL at the end:
+
+```
+https://api.indexnow.org/indexnow?key=acc34c5b94b8824a0edddb16bf7613fa&url=https://sochix.vercel.app/
+```
+
+Google doesn't use IndexNow. Use Search Console for Google.
+
 ## Check the structured data
 
 - https://validator.schema.org checks all of it.

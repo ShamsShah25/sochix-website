@@ -152,7 +152,7 @@ export const services: Service[] = [
   {
     slug: "custom-software-development",
     title: "Custom Software Development",
-    description: "Software shaped to how your business runs, from database to screen.",
+    description: "Software shaped around the way your business runs.",
     imageAlt: "Laptop on a white desk showing application source code in an editor",
     heading: "Custom software built around your business",
     metaTitle: "Custom Software Development Company",
