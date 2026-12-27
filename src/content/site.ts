@@ -1,0 +1,32 @@
+/** Company facts used across the page, metadata, structured data and llms.txt. Change them here once. */
+
+function resolveSiteUrl() {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
+  if (explicit) return explicit.replace(/\/+$/, "");
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  return vercel ? `https://${vercel}` : "http://localhost:3000";
+}
+
+export const site = {
+  name: "SochiX",
+  url: resolveSiteUrl(),
+  tagline: "Building Intelligent Digital Experiences.",
+  title: "SochiX | Software, AI and Automation Agency in Pakistan",
+  description:
+    "SochiX is a technology agency from Pakistan. We build websites, mobile apps, AI agents, automations and custom software for businesses at home and abroad.",
+  summary:
+    "SochiX is an emerging technology and AI solutions company from Pakistan, founded by Syed Shams Ul Hassan. It provides web development, mobile app development, agentic AI solutions, business automation, cybersecurity, custom software development and digital marketing to clients in Pakistan and internationally.",
+  email: process.env.CONTACT_EMAIL || null,
+  /** Company profiles. Add { label, href } entries and they appear in the footer and structured data. */
+  social: [] as { label: string; href: string }[],
+};
+
+export const founder = {
+  name: "Syed Shams Ul Hassan",
+  role: "Founder, SochiX",
+  intro: "Building at the intersection of technology, artificial intelligence, and entrepreneurship.",
+  bio: "Syed Shams Ul Hassan is a Computer Science student, technology enthusiast, and entrepreneur passionate about artificial intelligence, cybersecurity, and software development. Through SochiX, he aims to turn innovative ideas into practical digital solutions and help businesses embrace the opportunities of emerging technologies.",
+  linkedin: "https://linkedin.com/in/shams-ul-hassan-89358b3a2",
+  /** Put the portrait at public/founder.jpg. The page picks it up on the next build. */
+  photo: "/founder.jpg",
+};
