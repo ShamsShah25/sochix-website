@@ -1,49 +1,85 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f6f7fb;
-  --color-mist: #dde3fa;
+  --color-night: #050818;
+  --color-deep: #080d26;
+  --color-raise: #0f1638;
   --color-ink: #0a1036;
-  --color-slate: #464e76;
+  --color-soft: #b4bce4;
   --color-electric: #2a38ff;
   --color-cyan: #19c9ea;
-  --color-danger: #b3142b;
+  --color-ice: #62e2fb;
+  --color-danger: #ff9aa8;
   --font-sans: var(--font-host), ui-sans-serif, system-ui, sans-serif;
   --breakpoint-xs: 22.5rem;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
-body { background: var(--color-paper); color: var(--color-ink); font-size: 1rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
-:focus-visible { outline: 3px solid var(--color-electric); outline-offset: 3px; }
-.bg-ink :focus-visible { outline-color: #fff; }
-.bg-ink form :focus-visible, .bg-ink [role="status"] :focus-visible { outline-color: var(--color-electric); }
-::selection { background: var(--color-cyan); color: var(--color-ink); }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; background: var(--color-night); color-scheme: dark; }
+body { background: var(--color-night); color: #fff; font-size: 1rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 3px solid var(--color-ice); outline-offset: 3px; }
+::selection { background: var(--color-cyan); color: var(--color-night); }
 
-@utility shell { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
-@utility section { padding-block: clamp(3.25rem, 7vw, 6rem); }
-@utility text-display { font-size: clamp(2.25rem, 1.5rem + 3.3vw, 4.25rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 640; text-wrap: balance; }
-@utility text-h2 { font-size: clamp(1.75rem, 1.45rem + 1.4vw, 2.75rem); line-height: 1.1; letter-spacing: -0.028em; font-weight: 630; text-wrap: balance; }
-@utility text-h3 { font-size: clamp(1.125rem, 1.07rem + 0.25vw, 1.3125rem); line-height: 1.25; letter-spacing: -0.012em; font-weight: 620; }
-@utility text-lead { font-size: clamp(1.0625rem, 1.02rem + 0.22vw, 1.25rem); line-height: 1.5; }
+@utility shell { width: 100%; max-width: 86rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3.5rem); }
+@utility section { padding-block: clamp(3.5rem, 7.5vw, 6.75rem); }
+@utility text-display { font-size: clamp(2.75rem, 1.35rem + 5.2vw, 6.25rem); line-height: 0.98; letter-spacing: -0.045em; font-weight: 600; }
+@utility text-h1 { font-size: clamp(2.375rem, 1.5rem + 3.4vw, 4.75rem); line-height: 1.02; letter-spacing: -0.04em; font-weight: 600; text-wrap: balance; }
+@utility text-h2 { font-size: clamp(2rem, 1.45rem + 2.2vw, 3.75rem); line-height: 1.05; letter-spacing: -0.036em; font-weight: 600; text-wrap: balance; }
+@utility text-h3 { font-size: clamp(1.25rem, 1.15rem + 0.45vw, 1.625rem); line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; }
+@utility text-lead { font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem); line-height: 1.5; }
 
-.nav-link { background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.85em) / 0 2px no-repeat; transition: background-size 0.2s; }
-.nav-link:hover { background-size: 100% 2px; }
+/* A fine lit edge, brighter at the top, like light catching the rim of the 3D objects. */
+@utility rim {
+  position: relative;
+  &::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 3;
+    background: linear-gradient(180deg, rgb(160 175 255 / 0.5), rgb(120 140 255 / 0.12) 40%, rgb(120 140 255 / 0.1));
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+}
+@utility glass { background: rgb(12 18 50 / 0.72); backdrop-filter: blur(18px) saturate(1.4); }
 
-/* Shows the laptop part of the hero photo: 600 of its 1200 units, from 300 across and 165 or 160 down. */
-.hero-photo { width: 200%; left: -50%; top: -37.5%; }
-@media (min-width: 64rem) { .hero-photo { top: -33%; } }
+/* Light that follows the pointer across a service tile. */
+.tile::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.4s;
+  background: radial-gradient(26rem circle at var(--x, 50%) var(--y, 30%), rgb(130 160 255 / 0.2), transparent 65%); }
+@media (hover: hover) { .tile:hover::after { opacity: 1; } }
+.tile .art { transition: scale 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@media (hover: hover) { .tile:hover .art { scale: 1.045; } }
 
-.photo { filter: saturate(0.72) contrast(1.03); }
+/* Edges of the renders melt into the page. */
+.melt-y { mask: linear-gradient(transparent, #000 22% 74%, transparent); }
+.melt-b { mask: linear-gradient(#000 60%, transparent); }
+.melt-l { mask: linear-gradient(#000 60%, transparent); }
+.melt-box { mask: linear-gradient(#000 60%, transparent); }
+@media (min-width: 64rem) {
+  .melt-l { mask-image: linear-gradient(90deg, transparent 4%, #000 58%), linear-gradient(transparent, #000 16% 72%, transparent); mask-composite: intersect; }
+  .melt-box { mask-image: linear-gradient(90deg, transparent, #000 26% 90%, transparent), linear-gradient(transparent, #000 16% 80%, transparent); mask-composite: intersect; }
+}
 
-/* Content eases in as it scrolls into view. Browsers without this feature just show it. */
+.wa-fab { transition: translate 0.35s, opacity 0.35s, scale 0.25s; }
+/* On phones the button steps aside while someone types. */
+@media (max-width: 47.99rem) { body:has(form :focus) .wa-fab, body:has(#mobile-menu) .wa-fab { translate: 0 6rem; opacity: 0; pointer-events: none; } }
+
+@keyframes rise { from { transform: translateY(26px); } }
+@keyframes unveil { from { opacity: 1; } }
+@keyframes settle { from { transform: scale(1.07); } }
+@keyframes drift { from { transform: translateY(18px); } }
+@keyframes pan { from { object-position: 0% 50%; } to { object-position: 100% 50%; } }
+@keyframes parallax { from { transform: translateY(-5%) scale(1.12); } to { transform: translateY(5%) scale(1.12); } }
+@keyframes travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+
 @media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .settle { animation: settle 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .travel { animation: travel 4.5s linear infinite; }
+  /* Tied to scrolling. Browsers without this feature just show the finished layout. */
   @supports (animation-timeline: view()) {
-    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    .reveal { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    .parallax { animation: parallax linear both; animation-timeline: view(); }
+    .pan { animation: pan linear both; animation-timeline: view(); animation-range: entry 30% exit 60%; }
   }
 }
-@keyframes reveal { from { transform: translateY(18px); } }
+.unveil { opacity: 0; animation: unveil 1.5s ease-out both; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.depth .layer { transform: translate3d(calc(var(--px, 0) * var(--z, 0) * -1px), calc(var(--py, 0) * var(--z, 0) * -0.6px), 0); transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }

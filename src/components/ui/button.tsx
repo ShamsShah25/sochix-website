@@ -1,11 +1,16 @@
+import Link from "next/link";
 import type { ComponentProps } from "react";
 
 const styles = {
-  primary: "bg-electric text-white hover:bg-[#1622d8]",
-  secondary: "bg-white text-ink ring-1 ring-inset ring-ink/15 hover:ring-ink/50",
+  primary: "bg-electric text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_10px_40px_-8px_rgb(42_56_255/0.7)] hover:bg-[#4350ff]",
+  secondary: "rim bg-white/[0.06] text-white backdrop-blur-md hover:bg-white/[0.13]",
 };
-const base = "inline-flex min-h-12 items-center justify-center rounded-md px-6 font-semibold transition-colors duration-200";
+const base = "inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full px-7 font-semibold transition-colors duration-200";
 
-export function ButtonLink({ variant = "primary", className = "", ...props }: ComponentProps<"a"> & { variant?: keyof typeof styles }) {
-  return <a className={`${base} ${styles[variant]} ${className}`} {...props} />;
+type Props = ComponentProps<typeof Link> & { variant?: keyof typeof styles };
+
+export function ButtonLink({ variant = "primary", className = "", href, ...props }: Props) {
+  const classes = `${base} ${styles[variant]} ${className}`;
+  const external = typeof href === "string" && /^https?:/.test(href);
+  return external ? <a href={href} target="_blank" rel="noopener" className={classes} {...props} /> : <Link href={href} className={classes} {...props} />;
 }

@@ -1,21 +1,24 @@
+import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { MobileMenu } from "@/components/mobile-menu";
+import { ServicesMenu } from "@/components/services-menu";
 import { ButtonLink } from "@/components/ui/button";
 import { nav } from "@/content/site-nav";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/10 bg-paper/95 backdrop-blur-sm">
-      <div className="shell flex h-16 items-center justify-between gap-6">
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a plain anchor keeps in-page scrolling native */}
-        <a href="/#home" aria-label="SochiX home" className="flex min-h-11 items-center rounded-sm"><Logo className="h-6 sm:h-[1.625rem]" /></a>
+    <header className="glass fixed inset-x-0 top-0 z-40 border-b border-white/10">
+      <div className="shell flex h-18 items-center justify-between gap-6">
+        <Link href="/" aria-label="SochiX home" className="flex min-h-11 items-center rounded-sm"><Logo light className="h-6 sm:h-7" /></Link>
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-8">
-            {nav.map((n) => <li key={n.href}><a href={n.href} className="nav-link inline-flex min-h-11 items-center text-[0.9375rem] font-medium">{n.label}</a></li>)}
+          <ul className="flex items-center gap-1">
+            {nav.map((n) => n.href === "/services"
+              ? <ServicesMenu key={n.href} />
+              : <li key={n.href}><Link href={n.href} className="inline-flex min-h-11 items-center rounded-full px-4 text-[0.9375rem] font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white">{n.label}</Link></li>)}
           </ul>
         </nav>
-        <div className="flex items-center gap-1.5">
-          <ButtonLink href="#contact" className="!min-h-10 !px-4 text-[0.9375rem]">Let&apos;s Talk</ButtonLink>
+        <div className="flex items-center gap-2">
+          <ButtonLink href="/contact" className="!min-h-11 !px-5 text-[0.9375rem]">Let&apos;s Talk</ButtonLink>
           <MobileMenu />
         </div>
       </div>

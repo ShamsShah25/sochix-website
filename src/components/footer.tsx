@@ -1,33 +1,33 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
-import { services } from "@/content/services";
+import { serviceLinks } from "@/content/service-links";
 import { founder, site } from "@/content/site";
+import { nav } from "@/content/site-nav";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 export function Footer() {
-  const link = "inline-block py-1.5 text-[0.9375rem] leading-snug text-white/75 underline-offset-4 hover:text-white hover:underline";
+  const link = "inline-flex min-h-9 items-center text-soft underline-offset-4 hover:text-white hover:underline";
+  const title = "mb-2 font-semibold";
+  const out = { target: "_blank", rel: "noopener" };
   return (
-    <footer className="border-t border-white/15 bg-ink text-white">
-      <div className="shell grid gap-x-14 gap-y-7 py-10 lg:grid-cols-[1fr_1.08fr] lg:py-14">
-        <div>
-          <Logo light className="h-6" />
-          <p className="mt-3 max-w-[40ch] text-[0.9375rem] text-white/75">{site.tagline} Based in Pakistan, working worldwide.</p>
-        </div>
-        <div className="grid gap-x-8 gap-y-6 sm:grid-cols-[2fr_1fr]">
-          <nav aria-label="Services">
-            <ul className="grid grid-cols-2 gap-x-5">
-              {services.map((s) => <li key={s.slug}><Link className={link} href={`/services/${s.slug}`} prefetch={false}>{s.title}</Link></li>)}
-            </ul>
-          </nav>
-          <nav aria-label="Company">
-            <ul className="grid grid-cols-2 gap-x-5 sm:grid-cols-1">
-              <li><a className={link} href={founder.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
-              {site.social.map((s) => <li key={s.href}><a className={link} href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
-              <li><Link className={link} href="/privacy" prefetch={false}>Privacy policy</Link></li>
-            </ul>
-          </nav>
-        </div>
+    <footer className="border-t border-white/10 bg-deep">
+      <div className="shell grid gap-x-10 gap-y-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1.5fr_0.8fr_1fr] lg:py-20">
+        <div><Logo light className="h-8" /><p className="mt-5 max-w-[26ch] text-lead text-soft">{site.tagline}</p><p className="mt-3 text-soft">Based in Pakistan, working worldwide.</p></div>
+        <nav aria-label="Services"><h2 className={title}>Services</h2><ul className="gap-x-6 lg:columns-2">{serviceLinks.map((s) => <li key={s.slug}><Link className={link} href={`/services/${s.slug}`} prefetch={false}>{s.title}</Link></li>)}</ul></nav>
+        <nav aria-label="Pages"><h2 className={title}>SochiX</h2><ul>{nav.map((n) => <li key={n.href}><Link className={link} href={n.href} prefetch={false}>{n.label}</Link></li>)}</ul></nav>
+        <div><h2 className={title}>Get in touch</h2><ul>
+          <li><a className={link} href={whatsappUrl()} {...out}>WhatsApp {site.whatsapp.display}</a></li>
+          {site.email && <li><a className={link} href={`mailto:${site.email}`}>{site.email}</a></li>}
+          <li><a className={link} href={founder.linkedin} {...out}>Founder on LinkedIn</a></li>
+          {site.social.map((s) => <li key={s.href}><a className={link} href={s.href} {...out}>{s.label}</a></li>)}
+        </ul></div>
       </div>
-      <p className="shell pb-8 text-[0.875rem] text-white/70">© {new Date().getFullYear()} SochiX. All rights reserved.</p>
+      {/* Extra room at the bottom, so the WhatsApp button never covers these links. */}
+      <div className="shell flex flex-wrap items-center gap-x-7 gap-y-1 border-t border-white/10 pb-24 pt-5 text-[0.9375rem] text-soft lg:pb-6 lg:pr-32">
+        <p className="grow">© {new Date().getFullYear()} SochiX. All rights reserved.</p>
+        <Link className={link} href="/privacy-policy" prefetch={false}>Privacy Policy</Link>
+        <Link className={link} href="/terms" prefetch={false}>Terms &amp; Conditions</Link>
+      </div>
     </footer>
   );
 }

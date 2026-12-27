@@ -1,8 +1,8 @@
 # SochiX website
 
-The landing page for [SochiX](https://sochix.vercel.app), a technology, AI and automation agency from Pakistan.
+The website of [SochiX](https://sochix.vercel.app), a technology, AI and automation agency from Pakistan.
 
-Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Lucide icons and Motion. Contact messages are stored in Postgres (Neon).
+Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Three.js with React Three Fiber and Drei, Lucide icons and Motion. Contact messages are stored in Postgres (Neon).
 
 ## Run it locally
 
@@ -14,7 +14,7 @@ cp .env.example .env.local   # then fill in the values you need
 npm run dev                  # http://localhost:3000
 ```
 
-The page works without a database. Only sending the contact form needs one.
+The site works without a database. Only sending the contact form needs one.
 
 | Command | What it does |
 | --- | --- |
@@ -59,38 +59,35 @@ select created_at, name, email, company, service, message from contact_messages 
 | Company description, founder bio, social links | `src/content/site.ts` |
 | Menu | `src/content/site-nav.ts` |
 | Services: cards, pages, questions and search texts | `src/content/services.ts` |
+| About page | `src/content/about.ts` |
 | Process steps | `src/content/approach.ts` |
-| Founder photo | Replace `public/founder.jpg` (portrait, about 1200 × 1500) |
-| Photos | `src/content/photos.ts` (Unsplash photo id and focus point) |
+| WhatsApp number | `whatsapp` in `src/content/site.ts` |
+| WhatsApp message | `src/lib/whatsapp.ts` |
+| Privacy Policy and Terms | `src/app/privacy-policy/page.tsx`, `src/app/terms/page.tsx` |
+| Founder photo | `src/art/founder-cutout.webp` (transparent background) on the pages, `public/founder.jpg` for search data |
+| 3D visuals | `src/art`, `public/orbit`. See `scripts/render/README.md` |
+| Images for shared links | `public/og`, made by `scripts/render/share-images.py` |
 | Colours and type | `src/app/globals.css` |
 
 These files also feed the structured data, sitemap and `llms.txt`, so the facts stay the same everywhere.
 
+## 3D on the site
+
+- **Home hero:** a finished render shows first, on every device. When the page is idle, `src/components/three` loads a live WebGL version in the same pose. It turns with the mouse and opens as you scroll. The still stays in place for reduced motion, data saving, low memory, no graphics chip, or when the live version runs too slowly.
+- **Services:** each object is rendered from 11 camera angles. `src/components/orbit.tsx` blends between them, so it turns with the mouse or a finger without needing WebGL. The angles load only when someone points at the object, or when the page is idle on service pages.
+- **WhatsApp card:** opens by itself once per browsing session, on large screens only.
+
 ## Structure
 
 ```
-src/app          Pages, contact API, sitemap, robots, llms.txt, share images
+src/app          Pages, contact API, sitemap, robots, llms.txt
 src/content      All text, as typed data
-src/components   sections/ (page sections), brand/ (logo and weave), ui/ (shared parts)
-src/lib          Form rules, structured data, weave geometry
+src/components   sections/ (page sections), service/ (examples on service pages), three/ (live 3D), brand/, ui/
+src/art          Rendered images
+src/lib          Form rules, structured data, page metadata, WhatsApp link
 src/server       Database and email code. Never reaches the browser
+scripts/render   Blender scenes behind the images
 db               Database setup
 ```
 
-**To grow the site:** add a service to `src/content/services.ts` and its card, page, sitemap entry and structured data follow. Add case studies or posts as new files in `src/content`, give them routes in `src/app`, and list them in `src/app/sitemap.ts`. Client dashboards will need sign-in, so give them their own route group and block it in `src/app/robots.ts`.
-
-## Brand
-
-The X is one solid bar (technology) crossed by a split bar (intelligence), with one strand over and one under. **Photos** come from [Unsplash](https://unsplash.com/license), free for commercial use without credit. Next.js resizes them and serves AVIF or WebP from this site. The dashboard on the hero laptop and the small panels on three cards are drawings in `src/components`, and they show example data.
-
-- Logo files: `public/brand` (SVG). Use `color` on light backgrounds and `on-dark` on dark ones.
-- Browser tab icon: `src/app/icon.svg`, drawn with wider gaps so it stays clear at 16 pixels.
-- Share image: run `scripts/brand-images.py` after changing the logo or headline.
-
-## Maintenance
-
-- Monthly: `npm outdated`, update, run the checks, push.
-- Pushing to `main` deploys to production. Other branches get preview links, which search engines are told not to index.
-- Search engine setup: [docs/INDEXING.md](docs/INDEXING.md).
-
-The typeface is Host Grotesk, used under the SIL Open Font License (`src/app/fonts/OFL.txt`).
+**To add a service:** add it to `src/content/service-links.ts` and `src/content/services.ts`, its images to `src/content/art.ts`, `public/orbit` and `public/og`, and an example to `src/components/service/demos.tsx`. Its page, menu entry, sitemap entry and structured data follow. `npm test` tells you if something is missing.

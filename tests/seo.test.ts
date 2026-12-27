@@ -2,10 +2,13 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { services } from "@/content/services";
 import { founder, site } from "@/content/site";
-import { homeData, serviceData, toJsonLd } from "@/lib/structured-data";
+import { homeData, pageData, serviceData, servicesData, toJsonLd } from "@/lib/structured-data";
+import { whatsappUrl } from "@/lib/whatsapp";
+import { ORBIT_FRAMES, TURNABLE } from "@/content/art";
+import { serviceLinks } from "@/content/service-links";
 
 type Node = { "@type": string; "@id": string; [key: string]: unknown };
-const pages = [homeData(), ...services.map(serviceData)].map((d) => d["@graph"] as Node[]);
+const pages = [homeData(), ...services.map(serviceData), servicesData("x"), pageData("AboutPage", "/about", "About", "x")].map((d) => d["@graph"] as Node[]);
 
 describe("structured data", () => {
   it("only references nodes that exist on the same page", () => {
@@ -16,10 +19,18 @@ describe("structured data", () => {
   });
   it("lists every service on the home page and describes each on its own page", () => {
     expect((pages[0].find((n) => n["@type"] === "ItemList")!.itemListElement as unknown[]).length).toBe(7);
-    for (const graph of pages.slice(1)) for (const type of ["Service", "BreadcrumbList", "FAQPage"]) expect(graph.filter((n) => n["@type"] === type).length).toBe(1);
+    for (const graph of pages.slice(1, 8)) for (const type of ["Service", "BreadcrumbList", "FAQPage"]) expect(graph.filter((n) => n["@type"] === type).length).toBe(1);
   });
   it("can't close its script tag", () => expect(toJsonLd({ a: "</script>" })).not.toContain("</script>"));
   it("contains no ratings, reviews or prices", () => expect(JSON.stringify(pages)).not.toMatch(/aggregateRating|"Review"|"price"/));
+});
+
+describe("WhatsApp link", () => {
+  it("opens the business number with the message typed in", () => {
+    const url = new URL(whatsappUrl());
+    expect(url.origin + url.pathname).toBe("https://wa.me/923123337181");
+    expect(url.searchParams.get("text")).toBe("Hello SochiX Team! I'm interested in your technology services. I'd like to discuss a project.");
+  });
 });
 
 describe("page texts", () => {
@@ -31,6 +42,13 @@ describe("page texts", () => {
   });
   it("related services exist and never point to themselves", () => {
     for (const s of services) for (const r of s.related) { expect(r).not.toBe(s.slug); expect(services.some((x) => x.slug === r)).toBe(true); }
+  });
+  it("menus list the same services as the pages", () => expect(serviceLinks.map((s) => [s.slug, s.title])).toEqual(services.map((s) => [s.slug, s.title])));
+  it("every service has its share image and its camera angles", () => {
+    for (const { slug } of services) {
+      expect(existsSync(`public/og/${slug}.jpg`), slug).toBe(true);
+      if (TURNABLE.includes(slug)) for (let i = 0; i < ORBIT_FRAMES; i++) expect(existsSync(`public/orbit/${slug}/${String(i).padStart(2, "0")}.webp`), `${slug} ${i}`).toBe(true);
+    }
   });
   it("the founder photo exists", () => expect(existsSync(`public${founder.photo}`)).toBe(true));
 });

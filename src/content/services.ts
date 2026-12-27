@@ -1,6 +1,6 @@
-import { photos } from "./photos";
+import type { ServiceSlug } from "./service-links";
 
-export type ServiceSlug = Exclude<keyof typeof photos, "hero">;
+export type { ServiceSlug };
 
 export type Service = {
   slug: ServiceSlug;
@@ -14,7 +14,9 @@ export type Service = {
   metaDescription: string;
   intro: string[];
   capabilities: { name: string; detail: string }[];
-  goodFit: string[];
+  /** Problems this service solves: the situation, then what we do about it. */
+  problems: { problem: string; answer: string }[];
+  stack: string[];
   faq: { q: string; a: string }[];
   related: ServiceSlug[];
 };
@@ -24,7 +26,7 @@ export const services: Service[] = [
     slug: "web-development",
     title: "Web Development",
     description: "Fast websites and web apps, built around what your customers came to do.",
-    imageAlt: "Desk with a large monitor showing website code beside a finished landing page, and a tablet with another web design",
+    imageAlt: "3D render of layered browser windows: a wireframe behind a finished shop website, with a code window in front",
     heading: "Web development for businesses in Pakistan and beyond",
     metaTitle: "Web Development Services in Pakistan",
     metaDescription: "Business websites, online stores, SaaS platforms and custom web apps. SochiX designs, builds and launches fast, search-friendly sites from Pakistan.",
@@ -39,18 +41,24 @@ export const services: Service[] = [
       { name: "Custom web applications", detail: "Portals and internal tools your team opens in a browser." },
       { name: "Full-stack development", detail: "One team for the interface, the server and the database." },
     ],
-    goodFit: ["Your current site is slow, dated or hard to use on a phone", "You want to sell online or take bookings", "You have an idea for a web product and need a first version"],
+    problems: [
+      { problem: "Your site is slow or hard to use on a phone", answer: "We rebuild around the phone first, and test loading speed before launch." },
+      { problem: "Visitors leave without getting in touch", answer: "Each page leads to one clear next step, with the form or WhatsApp close by." },
+      { problem: "You want to sell or take bookings online", answer: "We build the catalogue, checkout and order handling around how you already work." },
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL", "Vercel"],
     faq: [
       { q: "Which technology do you build websites with?", a: "Usually Next.js and React with a Postgres database, because they are fast, widely used and easy for another developer to take over. If you already run on something else, we'll work with it where that makes sense." },
       { q: "Will my website be ready for Google?", a: "Yes. We include page titles, descriptions, a sitemap, structured data and fast loading as part of the build. Ranking also depends on your content, your competitors and links from other sites, so nobody can promise a position." },
+      { q: "Can I update the website myself?", a: "Yes, if you want to. We can add an editor for the parts you change often, such as products, prices or posts, and show you how to use it." },
     ],
-    related: ["custom-software-development", "digital-marketing", "mobile-app-development"],
+    related: ["software-development", "digital-marketing", "mobile-app-development"],
   },
   {
     slug: "mobile-app-development",
     title: "Mobile App Development",
     description: "Android and iPhone apps that feel natural and stay quick on everyday devices.",
-    imageAlt: "Hand holding a smartphone that shows an app with charts and cards, with a computer in the background",
+    imageAlt: "3D render of two smartphones showing app screens, with a delivery notification floating in front",
     heading: "Mobile app development for Android and iPhone",
     metaTitle: "Mobile App Development in Pakistan",
     metaDescription: "Android, iOS and cross-platform apps designed for real phones and real connections. SochiX takes your app from first screens to store release.",
@@ -64,18 +72,24 @@ export const services: Service[] = [
       { name: "Cross-platform applications", detail: "One codebase for both stores, with shared features and updates." },
       { name: "Mobile-first experiences", detail: "Web apps that work like an app without a download." },
     ],
-    goodFit: ["Your customers come back often and need something faster than a website", "Your team works in the field and needs information on a phone", "You need notifications, camera, location or offline use"],
+    problems: [
+      { problem: "Customers come back often and a website feels slow", answer: "An app opens in one tap, remembers them and works on a weak connection." },
+      { problem: "Your team works in the field", answer: "We put the few things they need on a phone, with camera, location and offline use." },
+      { problem: "You can't justify two separate apps", answer: "One shared codebase covers Android and iPhone." },
+    ],
+    stack: ["React Native", "Expo", "TypeScript", "Swift", "Kotlin", "Firebase", "REST APIs"],
     faq: [
       { q: "Do I need an app or a mobile website?", a: "If people will use it every week, or it needs the camera, location, notifications or offline access, an app makes sense. If they visit now and then, a good mobile website is cheaper and easier to reach. We'll tell you if you don't need an app." },
       { q: "Can you publish the app in the stores?", a: "Yes. We prepare the listing and submit it through your own Google Play and Apple developer accounts, so the app belongs to you. Apple and Google decide on approval." },
+      { q: "What happens after the app is released?", a: "Apps need updates as Android and iOS change. We can agree a support plan, or hand the code and store accounts to your own team." },
     ],
-    related: ["web-development", "custom-software-development", "agentic-ai"],
+    related: ["web-development", "software-development", "agentic-ai"],
   },
   {
     slug: "agentic-ai",
-    title: "Agentic AI Solutions",
+    title: "Agentic AI",
     description: "AI agents that use your data and tools to finish tasks, with you in control.",
-    imageAlt: "Person working at a dark desk with three bright screens, with an example panel of an AI support agent waiting for approval",
+    imageAlt: "3D render of a glass core connected to a network of glass, metal and glowing nodes",
     heading: "AI agent development for everyday business work",
     metaTitle: "AI Agent Development & Agentic AI",
     metaDescription: "AI agents, assistants and RAG systems that read your data, use your tools and ask before important steps. Built by SochiX for businesses in Pakistan and abroad.",
@@ -90,18 +104,24 @@ export const services: Service[] = [
       { name: "RAG-based systems", detail: "Answers drawn from your documents, with the source shown." },
       { name: "AI-powered business solutions", detail: "Sorting, summarising and checking work that slows your team down." },
     ],
-    goodFit: ["Your team answers the same questions every day", "Important information is spread across documents, chats and spreadsheets", "You want to try AI on one real task before investing more"],
+    problems: [
+      { problem: "Your team answers the same questions every day", answer: "An assistant drafts or sends the routine replies and passes on the rest." },
+      { problem: "Information is spread across documents and chats", answer: "A search system answers from your own files and shows the source." },
+      { problem: "You want to try AI without a big commitment", answer: "We start with one real task and measure it before going further." },
+    ],
+    stack: ["Python", "TypeScript", "LLM APIs", "RAG", "Vector search", "n8n", "PostgreSQL"],
     faq: [
       { q: "What is an AI agent, and how is it different from a chatbot?", a: "A chatbot replies to messages. An AI agent can also take steps towards a goal: look up a record, check a document, update a system or hand a case to a person." },
       { q: "Can AI agents make mistakes?", a: "Yes. Language models can be wrong, so we limit what an agent can touch, test it on your real cases and keep a person in charge of decisions about money, customers and data." },
+      { q: "Will my business data stay private?", a: "We choose the model provider and hosting with you, share only the data a task needs, and keep access keys out of the code. We'll explain where data goes before anything is connected." },
     ],
-    related: ["business-automation", "custom-software-development", "cybersecurity"],
+    related: ["business-automation", "software-development", "cybersecurity"],
   },
   {
     slug: "business-automation",
     title: "Business Automation",
     description: "Connect your apps so orders, leads and follow-ups move on their own.",
-    imageAlt: "Long warehouse aisle with stacked goods, with an example workflow that takes a new order to stock, invoice and customer message",
+    imageAlt: "3D render of metal modules linked by glowing pipes, like steps in a workflow",
     heading: "Business automation with n8n and AI",
     metaTitle: "Business Automation & n8n Services",
     metaDescription: "Workflow, CRM and AI-powered automation that connects the apps you already use. SochiX builds n8n workflows for businesses in Pakistan and internationally.",
@@ -116,18 +136,24 @@ export const services: Service[] = [
       { name: "CRM automation", detail: "New enquiries captured, assigned and followed up." },
       { name: "Business process optimization", detail: "Finding the steps to remove before automating the rest." },
     ],
-    goodFit: ["Staff copy data between apps or spreadsheets", "Leads or orders get missed when things are busy", "You prepare the same report every week"],
+    problems: [
+      { problem: "Staff copy data between apps and spreadsheets", answer: "We connect the apps, so a record is entered once and arrives everywhere." },
+      { problem: "Leads or orders get missed on busy days", answer: "Each one is captured, assigned and followed up automatically." },
+      { problem: "The same report is prepared every week", answer: "It builds itself and lands in your inbox." },
+    ],
+    stack: ["n8n", "REST APIs", "Webhooks", "Google Workspace", "WhatsApp Business", "CRM tools", "PostgreSQL"],
     faq: [
       { q: "Which tasks can a business automate first?", a: "Start with work that is repeated often, follows clear rules and moves data between apps. Common examples are sending new enquiries to a CRM, order updates, invoice reminders and weekly reports." },
       { q: "Do I have to change the software I use?", a: "Usually not. If your apps have an integration or an API, we connect them as they are. We'll tell you early if one of them can't be connected." },
+      { q: "What happens if an automation fails?", a: "We add alerts and a retry for the steps that matter, so someone knows quickly and nothing disappears silently." },
     ],
-    related: ["agentic-ai", "custom-software-development", "digital-marketing"],
+    related: ["agentic-ai", "software-development", "digital-marketing"],
   },
   {
     slug: "cybersecurity",
     title: "Cybersecurity",
     description: "Find the weak points in your systems, and fix what matters first.",
-    imageAlt: "Server racks with network cables and status lights, with an example panel of security alerts by priority",
+    imageAlt: "3D render of a metal and glass shield with a white padlock at its centre",
     heading: "Cybersecurity services for growing businesses",
     metaTitle: "Cybersecurity Services in Pakistan",
     metaDescription: "Security assessments, web application security, vulnerability checks and staff awareness for growing businesses. Clear findings, ranked by risk, from SochiX.",
@@ -142,18 +168,24 @@ export const services: Service[] = [
       { name: "Security consulting", detail: "Practical decisions on access, backups and monitoring." },
       { name: "Security awareness solutions", detail: "Short sessions that help staff spot phishing and scams." },
     ],
-    goodFit: ["You store customer data or take payments online", "You've never had your website or systems checked", "A client or partner has asked how you protect their data"],
+    problems: [
+      { problem: "You've never had your systems checked", answer: "We review the most common gaps first and rank what we find by risk." },
+      { problem: "You store customer data or take payments", answer: "We test the website and its access rules, and help your developers fix them." },
+      { problem: "A client asks how you protect their data", answer: "You get a clear written report you can act on and share." },
+    ],
+    stack: ["OWASP Top 10", "Burp Suite", "Nmap", "Wazuh", "Linux", "Cloudflare"],
     faq: [
       { q: "Will a security assessment disrupt my website?", a: "We agree the scope and timing with you before we start, and avoid tests that could take a live system down." },
       { q: "Can you guarantee we won't be hacked?", a: "No, and nobody honestly can. We reduce the most likely risks, help you notice problems sooner and make sure you can recover." },
+      { q: "What do I receive at the end?", a: "A written report with each finding, how serious it is, how to fix it and in what order. We go through it with you, and can check the fixes afterwards." },
     ],
-    related: ["web-development", "custom-software-development", "agentic-ai"],
+    related: ["web-development", "software-development", "agentic-ai"],
   },
   {
-    slug: "custom-software-development",
-    title: "Custom Software Development",
+    slug: "software-development",
+    title: "Software Development",
     description: "Software shaped around the way your business runs.",
-    imageAlt: "Laptop on a white desk showing application source code in an editor",
+    imageAlt: "3D render of a tower of glass and steel floors beside a floating code window",
     heading: "Custom software built around your business",
     metaTitle: "Custom Software Development Company",
     metaDescription: "Business management systems, backends, API integrations and SaaS products. SochiX builds custom software for companies in Pakistan and internationally.",
@@ -168,10 +200,16 @@ export const services: Service[] = [
       { name: "SaaS development", detail: "Multi-customer products with accounts, plans and permissions." },
       { name: "Custom software", detail: "Tools for the parts of your work nothing else covers." },
     ],
-    goodFit: ["Key processes live in spreadsheets only one person understands", "You pay for several tools that don't talk to each other", "Your existing system needs new features or a rebuild"],
+    problems: [
+      { problem: "Key work lives in one person's spreadsheet", answer: "We turn it into a system the whole team can use, with a history of changes." },
+      { problem: "You pay for tools that don't talk to each other", answer: "We connect them, or replace several with one." },
+      { problem: "Your existing system is hard to change", answer: "We review the code, then improve it step by step or plan a rebuild." },
+    ],
+    stack: ["TypeScript", "Node.js", "Python", "FastAPI", "PostgreSQL", "Docker", "AWS"],
     faq: [
       { q: "Who owns the software when it's finished?", a: "We agree ownership in writing before work starts. Our normal approach is that code we write for your project is yours once it's paid for, apart from open-source parts, which keep their own licences." },
       { q: "Can you take over an existing system?", a: "Often, yes. We first review the code and tell you whether it's better to improve it or replace it, and why." },
+      { q: "How long does custom software take?", a: "It depends on the scope. We split the work into small releases, so you use the first part early instead of waiting for everything." },
     ],
     related: ["web-development", "business-automation", "mobile-app-development"],
   },
@@ -179,7 +217,7 @@ export const services: Service[] = [
     slug: "digital-marketing",
     title: "Digital Marketing",
     description: "Help the right people find you, on search and on social media.",
-    imageAlt: "Laptop showing a marketing analytics dashboard with charts, a world map and audience figures",
+    imageAlt: "3D render of rising chart columns with a ribbon climbing over them, beside an analytics panel",
     heading: "Digital marketing and SEO that you can measure",
     metaTitle: "Digital Marketing & SEO Services in Pakistan",
     metaDescription: "SEO, social media management, content, branding and paid campaigns with clear reporting. Digital marketing by SochiX for businesses in Pakistan and abroad.",
@@ -194,10 +232,16 @@ export const services: Service[] = [
       { name: "Digital branding", detail: "Logo, colours and templates that look the same everywhere." },
       { name: "Performance marketing", detail: "Paid campaigns with a clear goal and a budget you control." },
     ],
-    goodFit: ["You depend on word of mouth and want a second source of customers", "You post often but can't tell if it helps", "Your website gets visitors but few enquiries"],
+    problems: [
+      { problem: "You depend on word of mouth", answer: "We build a second source of customers through search and social media." },
+      { problem: "You post often but can't tell if it helps", answer: "We track enquiries, not only likes, and report in plain language." },
+      { problem: "Your website gets visitors but few enquiries", answer: "We find where people leave and fix the page." },
+    ],
+    stack: ["Google Search Console", "Google Analytics", "Google Ads", "Meta Ads", "Structured data", "Canva"],
     faq: [
       { q: "How long does SEO take to work?", a: "Google can take days or weeks to pick up changes, and competitive searches usually take months. We report on progress along the way and don't promise positions." },
       { q: "Do I pay for ads on top of your work?", a: "Yes. Ad spend goes directly from you to Google, Meta or another platform, so you always see and control it." },
+      { q: "Will I see what you're doing?", a: "Yes. The accounts stay in your name, and you get a short monthly summary of what we did, what changed and what comes next." },
     ],
     related: ["web-development", "business-automation", "agentic-ai"],
   },

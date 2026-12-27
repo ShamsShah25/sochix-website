@@ -1,0 +1,51 @@
+<meta charset=utf8><style>
+@font-face{font-family:H;src:url(/home/claude/work/sochix-website/src/app/fonts/host-grotesk.woff2);font-weight:300 800}
+*{box-sizing:border-box;margin:0}body{font-family:H;background:#000}
+.s{position:relative;overflow:hidden;margin-bottom:40px}
+.row{display:flex}.b{border-radius:12px}
+#site{width:1600px;height:1000px;background:linear-gradient(160deg,#0b1450,#070c2b 60%);color:#fff}
+.bar{height:64px;display:flex;align-items:center;gap:12px;padding:0 28px;background:#111a4a}
+.dot{width:16px;height:16px;border-radius:9px;background:#3a468f}
+.url{margin-left:30px;height:36px;flex:1;border-radius:18px;background:#0a1036;color:#aab4ee;font-size:20px;line-height:36px;padding-left:22px}
+#site h1{font-size:112px;line-height:1;letter-spacing:-4px;font-weight:640;width:850px}
+#wire{width:1600px;height:1000px;background:#0c1546}#wire .k{position:absolute;border:3px solid #5f78ff;border-radius:14px}
+#code{width:1500px;height:1000px;background:#080e30;color:#c9d2ff;font:500 31px/50px ui-monospace,"DejaVu Sans Mono",monospace;padding:0 0 0}
+#code pre{font:inherit;padding:30px 44px}.c1{color:#7f8cff}.c2{color:#2fe0ff}.c3{color:#ffffff}.c4{color:#7480bd}
+.ph{width:780px;height:1690px;background:#f4f6ff;color:#0a1036}
+.card{background:#fff;border-radius:44px;padding:40px}
+#dash{width:1500px;height:950px;background:linear-gradient(150deg,#101a5c,#0a1036);color:#fff;padding:56px}
+#pop{width:900px;height:360px;background:#fff;color:#0a1036;padding:50px;border-radius:0}
+</style>
+<div class=s id=site><div class=bar><i class=dot></i><i class=dot></i><i class=dot></i><div class=url>yourbusiness.com</div></div>
+<div style="padding:70px 80px;position:relative"><div class=row style="justify-content:space-between;font-size:26px;color:#c9d2ff"><b style="color:#fff;font-size:34px">Meridian</b><span>Shop &nbsp;&nbsp; Story &nbsp;&nbsp; Journal &nbsp;&nbsp; Cart</span></div>
+<h1 style="margin-top:90px">Made slowly. Delivered fast.</h1><p style="font-size:32px;color:#b9c3f5;margin:36px 0 44px;width:640px;line-height:1.4">Furniture for small homes, built to order.</p>
+<span style="display:inline-block;background:#19c9ea;color:#050a26;font-weight:650;font-size:30px;padding:24px 44px;border-radius:14px">Shop the collection</span></div>
+<svg style="position:absolute;right:0;top:64px" width=720 height=936 viewBox="0 0 720 936"><defs><linearGradient id=g x2=1 y2=1><stop stop-color=#5a6bff /><stop offset=1 stop-color=#1320c8 /></linearGradient></defs><circle cx=420 cy=400 r=300 fill="url(#g)"/><path d="M190 520q0-150 150-150h180q150 0 150 150v110H190z" fill=#e8ecff /><path d="M150 560q0-60 60-60t60 60v60h320v-60q0-60 60-60t60 60v170H150z" fill=#fff /><path d="M200 730h30v90h-30zM630 730h30v90h-30z" fill=#19c9ea /></svg></div>
+<div class=s id=wire><div class=bar><i class=dot></i><i class=dot></i><i class=dot></i></div><div class=k style="left:80px;top:130px;width:220px;height:50px"></div><div class=k style="right:80px;top:130px;width:520px;height:50px"></div><div class=k style="left:80px;top:270px;width:760px;height:250px"></div><div class=k style="left:80px;top:570px;width:560px;height:60px"></div><div class=k style="left:80px;top:690px;width:300px;height:90px;background:#2a38ff"></div><div class=k style="right:80px;top:270px;width:560px;height:620px"><svg width=100% height=100%><path d="M0 0L560 620M560 0L0 620" stroke=#5f78ff stroke-width=3 /></svg></div></div>
+<div class=s id=code><div class=bar><i class=dot></i><i class=dot></i><i class=dot></i><span style="font:500 24px H;color:#aab4ee;margin-left:24px">orders.ts</span></div><pre><span class=c1>export async function</span> <span class=c3>createOrder</span>(input: <span class=c2>OrderInput</span>) {
+  <span class=c1>const</span> order = <span class=c1>await</span> db.<span class=c3>transaction</span>(<span class=c1>async</span> (tx) =&gt; {
+    <span class=c1>const</span> stock = <span class=c1>await</span> tx.<span class=c3>reserve</span>(input.items);
+    <span class=c1>if</span> (!stock.ok) <span class=c1>throw new</span> <span class=c2>OutOfStock</span>(stock);
+    <span class=c1>return</span> tx.orders.<span class=c3>insert</span>({
+      customer: input.customer,
+      items: stock.items,
+      total: <span class=c3>sum</span>(stock.items),
+    });
+  });
+
+  <span class=c4>// Tell the rest of the business.</span>
+  <span class=c1>await</span> events.<span class=c3>publish</span>(<span class=c2>"order.created"</span>, order);
+  <span class=c1>return</span> order;
+}</pre></div>
+<div class="s ph" id=app1 style="background:linear-gradient(#1a27fa,#0b1257 62%);color:#fff;padding:110px 56px"><div class=row style="justify-content:space-between;align-items:center"><div><div style="font-size:34px;opacity:.8">Good morning</div><div style="font-size:62px;font-weight:650;letter-spacing:-2px">Your day</div></div><div style="width:96px;height:96px;border-radius:50%;background:#19c9ea"></div></div>
+<div class=card style="margin-top:60px;color:#0a1036"><div style="font-size:32px;color:#464e76">Next delivery</div><div style="font-size:76px;font-weight:650;letter-spacing:-3px;margin:8px 0 26px">10:45</div><svg width=100% height=250 viewBox="0 0 590 250"><rect width=590 height=250 rx=28 fill=#e6eaff /><path d="M0 170Q150 60 290 140T590 70M90 0L160 250M380 0L330 250" stroke=#fff stroke-width=20 fill=none /><path d="M70 200Q190 80 300 135T520 60" stroke=#2a38ff stroke-width=12 fill=none stroke-linecap=round /><circle cx=520 cy=60 r=20 fill=#19c9ea /><circle cx=70 cy=200 r=16 fill=#0a1036 /></svg></div>
+<div style="margin-top:44px;font-size:36px;font-weight:600">Stops</div>
+<div style="background:#ffffff1f;border-radius:36px;padding:34px 38px;margin-top:22px;font-size:34px">Market Road<div style="opacity:.7;font-size:28px;margin-top:4px">3 parcels</div></div><div style="background:#ffffff1f;border-radius:36px;padding:34px 38px;margin-top:22px;font-size:34px">Canal View<div style="opacity:.7;font-size:28px;margin-top:4px">1 parcel, signature</div></div>
+<div style="background:#19c9ea;color:#050a26;border-radius:40px;padding:38px;margin-top:44px;font-size:38px;font-weight:650;text-align:center">Start route</div></div>
+<div class="s ph" id=app2 style="padding:110px 56px"><div style="font-size:62px;font-weight:650;letter-spacing:-2px">Activity</div>
+<div class=card style="margin-top:46px"><svg width=590 height=330 viewBox="0 0 590 330"><g fill=#d5dbff><rect x=0 y=170 width=62 height=160 rx=18 /><rect x=88 y=110 width=62 height=220 rx=18 /><rect x=176 y=200 width=62 height=130 rx=18 /><rect x=352 y=90 width=62 height=240 rx=18 /><rect x=440 y=150 width=62 height=180 rx=18 /><rect x=528 y=60 width=62 height=270 rx=18 /></g><rect x=264 y=20 width=62 height=310 rx=18 fill=#2a38ff /></svg></div>
+<div class=row style="gap:28px;margin-top:28px"><div class=card style="flex:1;background:#0a1036;color:#fff;height:300px;font-size:36px">Tasks<br><svg width=170 height=170 style="margin-top:16px"><circle cx=85 cy=85 r=66 stroke=#2b3678 stroke-width=22 fill=none /><circle cx=85 cy=85 r=66 stroke=#19c9ea stroke-width=22 fill=none stroke-dasharray="300 500" stroke-linecap=round /></svg></div><div class=card style="flex:1;height:300px;font-size:36px;background:#19c9ea">Focus</div></div>
+<div class=card style="margin-top:28px;font-size:36px">Messages<div style="height:22px;background:#e6eaff;border-radius:11px;margin-top:28px"></div><div style="height:22px;width:70%;background:#e6eaff;border-radius:11px;margin-top:20px"></div></div>
+<div class=card style="margin-top:28px;font-size:36px">Calendar<div style="height:22px;background:#e6eaff;border-radius:11px;margin-top:28px"></div><div style="height:22px;width:50%;background:#e6eaff;border-radius:11px;margin-top:20px"></div></div></div>
+<div class=s id=dash><div class=row style="justify-content:space-between;font-size:44px;font-weight:620"><span>Campaign</span><span style="font-size:28px;font-weight:500;color:#aab4ee">Example data</span></div><svg style="margin-top:40px" width=1388 height=560 viewBox="0 0 1388 560"><g stroke=#33409a stroke-width=2><path d="M0 20H1388M0 200H1388M0 380H1388M0 558H1388"/></g><path d="M0 500C160 480 220 380 380 400S600 300 760 290 980 170 1120 160 1300 60 1388 40V560H0z" fill=#2a38ff opacity=.45 /><path d="M0 500C160 480 220 380 380 400S600 300 760 290 980 170 1120 160 1300 60 1388 40" stroke=#2fe0ff stroke-width=12 fill=none /></svg><div class=row style="gap:26px;margin-top:40px;font-size:32px;color:#c9d2ff"><span style="flex:1;background:#ffffff14;border-radius:22px;padding:26px 32px">Search</span><span style="flex:1;background:#ffffff14;border-radius:22px;padding:26px 32px">Social</span><span style="flex:1;background:#ffffff14;border-radius:22px;padding:26px 32px">Email</span></div></div>
+<div class=s id=pop><div class=row style="gap:36px;align-items:center"><div style="width:130px;height:130px;border-radius:36px;background:#2a38ff"><svg viewBox="0 0 130 130"><path d="M36 68l22 22 40-46" stroke=#fff stroke-width=13 fill=none stroke-linecap=round stroke-linejoin=round /></svg></div><div><div style="font-size:52px;font-weight:650;letter-spacing:-1px">Order delivered</div><div style="font-size:36px;color:#464e76">Left at the front desk</div></div></div><div style="height:16px;border-radius:8px;background:#e6eaff;margin-top:56px"><div style="height:16px;width:100%;border-radius:8px;background:#19c9ea"></div></div></div>

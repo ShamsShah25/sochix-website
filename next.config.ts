@@ -21,13 +21,17 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/photo-**" }],
-    minimumCacheTTL: 2_678_400, // 31 days: these photos never change
+    minimumCacheTTL: 2_678_400, // 31 days. A changed image gets a new address
   },
   turbopack: { rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } } },
-  // The first address of the site. Old links and search results move to the new one.
   async redirects() {
-    return [{ source: "/:path*", has: [{ type: "host", value: "sochix-website.vercel.app" }], destination: "https://sochix.vercel.app/:path*", permanent: true }];
+    return [
+      // Earlier page addresses, already sent to search engines.
+      { source: "/privacy", destination: "/privacy-policy", permanent: true },
+      { source: "/services/custom-software-development", destination: "/services/software-development", permanent: true },
+      // The first address of the site.
+      { source: "/:path*", has: [{ type: "host", value: "sochix-website.vercel.app" }], destination: "https://sochix.vercel.app/:path*", permanent: true },
+    ];
   },
   async headers() {
     return [
@@ -43,6 +47,7 @@ const nextConfig: NextConfig = {
           { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
         ],
       },
+      { source: "/orbit/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }] },
       { source: "/api/:path*", headers: [{ key: "Cache-Control", value: "no-store" }, { key: "X-Robots-Tag", value: "noindex" }] },
     ];
   },
