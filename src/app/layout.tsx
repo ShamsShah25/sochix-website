@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: site.title, description: site.description, images: [share] },
   // Preview deployments must never be indexed.
   robots: VERCEL_ENV && VERCEL_ENV !== "production" ? { index: false, follow: false } : { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
-  verification: { ...(google && { google }), ...(bing && { other: { "msvalidate.01": bing } }) },
+  verification: { ...(google && { google: google.split(",").map((code) => code.trim()) }), ...(bing && { other: { "msvalidate.01": bing } }) },
   formatDetection: { telephone: false },
 };
 
