@@ -4,6 +4,11 @@ import cutout from "@/art/founder-cutout.webp";
 import { Depth } from "@/components/depth";
 import { founder } from "@/content/site";
 
+const links = [
+  { label: "View my portfolio", href: founder.portfolio },
+  { label: "Connect on LinkedIn", href: founder.linkedin },
+];
+
 export function Founder({ full = false }: { full?: boolean }) {
   return (
     <section aria-labelledby="founder-title" className="section overflow-hidden">
@@ -17,7 +22,11 @@ export function Founder({ full = false }: { full?: boolean }) {
             </div>
             <div className="mt-6 max-w-[46ch] lg:mt-0">
               <p className="text-lead text-[#dfe4ff]">{full ? founder.bio : founder.intro}</p>
-              <a href={founder.linkedin} target="_blank" rel="noopener" className="mt-5 inline-flex min-h-11 items-center gap-1.5 font-semibold underline decoration-white/40 underline-offset-8 hover:decoration-white">Connect on LinkedIn<ArrowUpRight className="size-5" aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>
+              <div className="mt-5 flex flex-wrap gap-x-8 gap-y-1">
+                {links.map((l) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1.5 font-semibold underline decoration-white/40 underline-offset-8 hover:decoration-white">{l.label}<ArrowUpRight className="size-5" aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>
+                ))}
+              </div>
             </div>
           </div>
           <Image src={cutout} alt={`${founder.name}, founder of SochiX, in a white shirt, blue tie and sunglasses`} sizes="(min-width: 64rem) 42rem, 100vw"

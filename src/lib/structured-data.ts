@@ -30,7 +30,8 @@ const person = {
   description: founder.bio,
   image: site.url + founder.photo,
   worksFor: { "@id": id("organization") },
-  sameAs: [founder.linkedin],
+  url: founder.portfolio,
+  sameAs: [founder.linkedin, founder.portfolio],
 };
 const website = { "@type": "WebSite", "@id": id("website"), url: site.url, name: site.name, description: site.description, inLanguage: "en", publisher: { "@id": id("organization") } };
 

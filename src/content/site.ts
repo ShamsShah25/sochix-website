@@ -29,6 +29,7 @@ export const founder = {
   intro: "Building at the intersection of software engineering, artificial intelligence, and entrepreneurship.",
   bio: "Syed Shams Ul Hassan is a Computer Science student, technology enthusiast, and entrepreneur passionate about artificial intelligence, cybersecurity, and software development. Through SochiX, he aims to turn innovative ideas into practical digital solutions and help businesses embrace the opportunities of emerging technologies.",
   linkedin: "https://linkedin.com/in/shams-ul-hassan-89358b3a2",
+  portfolio: "https://shamsulhassan.vercel.app",
   /** Put the portrait at public/founder.jpg. It is used in search data. The cut-out on the pages is src/art/founder-cutout.webp. */
   photo: "/founder.jpg",
 };
