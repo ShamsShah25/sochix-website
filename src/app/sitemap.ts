@@ -3,7 +3,7 @@ import { services } from "@/content/services";
 import { founder, site } from "@/content/site";
 
 /** Change this date when the text of these pages changes. Search engines ignore dates that move on every build. */
-const UPDATED = "2026-12-27";
+const UPDATED = "2026-12-29";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const page = (path: string, image?: string) => ({ url: site.url + path, lastModified: UPDATED, ...(image && { images: [site.url + image] }) });

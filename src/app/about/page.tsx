@@ -1,6 +1,7 @@
 import Image from "next/image";
 import macro from "@/art/macro.webp";
 import { JsonLd } from "@/components/json-ld";
+import { Cofounder } from "@/components/sections/cofounder";
 import { Cta } from "@/components/sections/cta";
 import { Founder } from "@/components/sections/founder";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
@@ -34,6 +35,7 @@ export default function AboutPage() {
         </div>
       </section>
       <Founder full />
+      <Cofounder />
       <section aria-labelledby="values" className="section pt-0">
         <div className="shell grid gap-10 lg:grid-cols-[1fr_1.6fr]">
           <h2 id="values" className="text-h2 max-w-[10ch]">What we hold on to</h2>

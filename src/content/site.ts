@@ -33,3 +33,13 @@ export const founder = {
   /** Put the portrait at public/founder.jpg. It is used in search data. The cut-out on the pages is src/art/founder-cutout.webp. */
   photo: "/founder.jpg",
 };
+
+export const cofounder = {
+  name: "Noman",
+  role: "Co-founder, SochiX",
+  bio: "Noman is a full-stack developer who works with React, Node.js and MongoDB, builds mobile apps in React Native and sets up WordPress sites. He makes websites, online stores and web apps, and is studying for a BS in Computer Science.",
+  linkedin: "https://www.linkedin.com/in/chnoman/",
+  portfolio: "https://chnoman92.netlify.app/",
+  /** Used in search data. The picture on the page is src/art/cofounder.webp. */
+  photo: "/cofounder.jpg",
+};

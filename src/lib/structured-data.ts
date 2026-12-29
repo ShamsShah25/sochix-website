@@ -1,5 +1,5 @@
 import { services, type Service } from "@/content/services";
-import { founder, site } from "@/content/site";
+import { cofounder, founder, site } from "@/content/site";
 
 const id = (name: string) => `${site.url}/#${name}`;
 const areaServed = [{ "@type": "Country", name: "Pakistan" }, "Worldwide"];
@@ -13,7 +13,7 @@ const organization = {
   logo: { "@type": "ImageObject", url: `${site.url}/logo.png`, width: 512, height: 512 },
   slogan: site.tagline,
   description: site.summary,
-  founder: { "@id": id("founder") },
+  founder: [{ "@id": id("founder") }, { "@id": id("cofounder") }],
   address: { "@type": "PostalAddress", addressCountry: "PK" },
   areaServed,
   knowsAbout: services.map((s) => s.title),
@@ -33,6 +33,17 @@ const person = {
   url: founder.portfolio,
   sameAs: [founder.linkedin, founder.portfolio],
 };
+const partner = {
+  "@type": "Person",
+  "@id": id("cofounder"),
+  name: cofounder.name,
+  jobTitle: "Co-founder",
+  description: cofounder.bio,
+  image: site.url + cofounder.photo,
+  worksFor: { "@id": id("organization") },
+  url: cofounder.portfolio,
+  sameAs: [cofounder.linkedin, cofounder.portfolio],
+};
 const website = { "@type": "WebSite", "@id": id("website"), url: site.url, name: site.name, description: site.description, inLanguage: "en", publisher: { "@id": id("organization") } };
 
 const graph = (...nodes: object[]) => ({ "@context": "https://schema.org", "@graph": nodes });
@@ -49,11 +60,11 @@ const breadcrumb = (url: string, trail: [name: string, url: string][]) => ({
   itemListElement: [["Home", `${site.url}/`], ...trail].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
 });
 
-export const homeData = () => graph(organization, person, website, list);
+export const homeData = () => graph(organization, person, partner, website, list);
 
 export function pageData(type: "AboutPage" | "ContactPage" | "WebPage" | "CollectionPage", path: string, name: string, description: string, ...extra: object[]) {
   const url = site.url + path;
-  return graph(organization, person, website,
+  return graph(organization, person, partner, website,
     { "@type": type, "@id": `${url}#page`, url, name, description, inLanguage: "en", isPartOf: { "@id": id("website") }, about: { "@id": id("organization") }, breadcrumb: { "@id": `${url}#breadcrumb` } },
     breadcrumb(url, [[name, url]]), ...extra);
 }
@@ -61,7 +72,7 @@ export const servicesData = (description: string) => pageData("CollectionPage", 
 
 export function serviceData(s: Service) {
   const url = serviceUrl(s.slug);
-  return graph(organization, person, website,
+  return graph(organization, person, partner, website,
     {
       "@type": "Service",
       "@id": `${url}#service`,
