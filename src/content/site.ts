@@ -17,8 +17,6 @@ export const site = {
   summary:
     "SochiX is an emerging technology and AI solutions company from Pakistan, founded by Syed Shams Ul Hassan. It provides web development, mobile app development, agentic AI, business automation, cybersecurity, software development and digital marketing to clients in Pakistan and internationally.",
   email: process.env.CONTACT_EMAIL || null,
-  /** International format without "+", as wa.me needs it. */
-  whatsapp: { number: "923123337181", display: "0312 3337181" },
   /** Company profiles. Add { label, href } entries and they appear in the footer and structured data. */
   social: [] as { label: string; href: string }[],
 };

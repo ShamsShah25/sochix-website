@@ -16,7 +16,7 @@ export function Footer() {
         <nav aria-label="Services"><h2 className={title}>Services</h2><ul className="gap-x-6 lg:columns-2">{serviceLinks.map((s) => <li key={s.slug}><Link className={link} href={`/services/${s.slug}`} prefetch={false}>{s.title}</Link></li>)}</ul></nav>
         <nav aria-label="Pages"><h2 className={title}>SochiX</h2><ul>{nav.map((n) => <li key={n.href}><Link className={link} href={n.href} prefetch={false}>{n.label}</Link></li>)}</ul></nav>
         <div><h2 className={title}>Get in touch</h2><ul>
-          <li><a className={link} href={whatsappUrl()} {...out}>WhatsApp {site.whatsapp.display}</a></li>
+          <li><a className={link} href={whatsappUrl()} {...out}>Chat on WhatsApp</a></li>
           {site.email && <li><a className={link} href={`mailto:${site.email}`}>{site.email}</a></li>}
           <li><a className={link} href={founder.linkedin} {...out}>Founder on LinkedIn</a></li>
           {site.social.map((s) => <li key={s.href}><a className={link} href={s.href} {...out}>{s.label}</a></li>)}

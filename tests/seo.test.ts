@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { services } from "@/content/services";
 import { founder, site } from "@/content/site";
 import { homeData, pageData, serviceData, servicesData, toJsonLd } from "@/lib/structured-data";
+import { GET } from "@/app/chat/route";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { ORBIT_FRAMES } from "@/content/art";
 import { serviceLinks } from "@/content/service-links";
@@ -22,12 +23,13 @@ describe("structured data", () => {
     for (const graph of pages.slice(1, 8)) for (const type of ["Service", "BreadcrumbList", "FAQPage"]) expect(graph.filter((n) => n["@type"] === type).length).toBe(1);
   });
   it("can't close its script tag", () => expect(toJsonLd({ a: "</script>" })).not.toContain("</script>"));
+  it("keeps the phone number out", () => expect(JSON.stringify(pages)).not.toMatch(/telephone|3337181/));
   it("contains no ratings, reviews or prices", () => expect(JSON.stringify(pages)).not.toMatch(/aggregateRating|"Review"|"price"/));
 });
 
 describe("WhatsApp link", () => {
   it("opens the business number with the message typed in", () => {
-    const url = new URL(whatsappUrl());
+    const url = new URL(GET(new Request(site.url + whatsappUrl())).headers.get("location")!);
     expect(url.origin + url.pathname).toBe("https://wa.me/923123337181");
     expect(url.searchParams.get("text")).toBe("Hello SochiX Team! I'm interested in your technology services. I'd like to discuss a project.");
   });

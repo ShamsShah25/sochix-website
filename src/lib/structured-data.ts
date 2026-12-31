@@ -17,8 +17,7 @@ const organization = {
   address: { "@type": "PostalAddress", addressCountry: "PK" },
   areaServed,
   knowsAbout: services.map((s) => s.title),
-  telephone: `+${site.whatsapp.number}`,
-  contactPoint: { "@type": "ContactPoint", contactType: "sales", telephone: `+${site.whatsapp.number}`, url: `${site.url}/contact`, ...(site.email && { email: site.email }), areaServed: "Worldwide" },
+  contactPoint: { "@type": "ContactPoint", contactType: "sales", url: `${site.url}/contact`, ...(site.email && { email: site.email }), areaServed: "Worldwide" },
   ...(site.email && { email: site.email }),
   ...(site.social.length > 0 && { sameAs: site.social.map((s) => s.href) }),
 };

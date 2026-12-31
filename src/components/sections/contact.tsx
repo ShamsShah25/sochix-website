@@ -13,7 +13,7 @@ export function Contact({ service, title, text = "Rough notes are fine. We'll re
           <H id="contact-title" className={H === "h1" ? "text-h1" : "text-h2"}>{title}</H>
           <p className="mt-4 max-w-[44ch] text-lead text-soft">{text}</p>
           <ul className="mt-8 grid max-w-lg gap-3">
-            <li><a href={whatsappUrl(message)} target="_blank" rel="noopener" className={option}><WhatsAppIcon className="size-7 shrink-0 text-[#25d366]" /><span className="font-semibold">Chat on WhatsApp<span className="block font-normal text-soft">{site.whatsapp.display}</span></span></a></li>
+            <li><a href={whatsappUrl(message)} target="_blank" rel="noopener" className={option}><WhatsAppIcon className="size-7 shrink-0 text-[#25d366]" /><span className="font-semibold">Chat on WhatsApp<span className="block font-normal text-soft">Opens a chat with our team</span></span></a></li>
             {site.email && <li><a href={`mailto:${site.email}`} className={option}><Mail className="size-7 shrink-0 text-ice" aria-hidden="true" /><span className="font-semibold">Send an email<span className="block font-normal text-soft">{site.email}</span></span></a></li>}
           </ul>
         </div>

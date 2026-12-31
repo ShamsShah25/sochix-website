@@ -11,6 +11,6 @@ type Props = ComponentProps<typeof Link> & { variant?: keyof typeof styles };
 
 export function ButtonLink({ variant = "primary", className = "", href, ...props }: Props) {
   const classes = `${base} ${styles[variant]} ${className}`;
-  const external = typeof href === "string" && /^https?:/.test(href);
+  const external = typeof href === "string" && /^(https?:|\/chat\b)/.test(href);
   return external ? <a href={href} target="_blank" rel="noopener" className={classes} {...props} /> : <Link href={href} className={classes} {...props} />;
 }
