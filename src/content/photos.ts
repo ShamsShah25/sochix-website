@@ -11,7 +11,6 @@ export const photos = {
   counter: photo("photo-1594392175511-30eca83d51c8", "Two takeaway boxes being handed across a shop counter", "Dan Burton", "oNlMfgwLbWI"),
   phone: photo("photo-1592890288564-76628a30a657", "Person in a dark sweater using a smartphone in an office", "Jonas Leupe", "wK-elt11pF0"),
   desk: photo("photo-1498050108023-c5249f4df085", "Laptop showing lines of code on a busy desk", "Christopher Gower", "m_HRfLhgABo"),
-  night: photo("photo-1753545975907-dcb51efdd0d5", "Person writing code on a laptop at night", "Chirayu Trivedi", "M1yPeeHZ08w"),
 };
 export type PhotoName = keyof typeof photos;
 export const isPhoto = (name: string): name is PhotoName => Object.hasOwn(photos, name);
