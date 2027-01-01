@@ -60,6 +60,8 @@ select created_at, name, email, company, service, message from contact_messages 
 | Menu | `src/content/site-nav.ts` |
 | Services: cards, pages, questions and search texts | `src/content/services.ts` |
 | About page | `src/content/about.ts` |
+| Blog posts | `content/blog`, one Markdown file each. See below |
+| Photographs | `src/content/photos.ts` |
 | Process steps | `src/content/approach.ts` |
 | WhatsApp number | `whatsapp` in `src/content/site.ts` |
 | WhatsApp message | `src/lib/whatsapp.ts` |
@@ -70,6 +72,31 @@ select created_at, name, email, company, service, message from contact_messages 
 | Colours and type | `src/app/globals.css` |
 
 These files also feed the structured data, sitemap and `llms.txt`, so the facts stay the same everywhere.
+
+## Write a blog post
+
+Add a file to `content/blog`, such as `my-new-post.md`. The file name becomes the address: `/blog/my-new-post`.
+
+```markdown
+---
+title: A clear title, up to about 55 characters
+description: One or two sentences for search results, 110 to 160 characters.
+date: 2027-01-15
+service: web-development
+photo: desk
+---
+
+The first paragraph.
+
+## A heading
+```
+
+`service` is a slug from `src/content/service-links.ts` and sets the topic. `photo` is a name from `src/content/photos.ts`. The blog, home page, search, sitemap, RSS feed (`/blog/rss.xml`) and `llms.txt` update by themselves. A post with a missing detail stops the build, so it can't go live broken.
+
+## Project planner and search
+
+- `/start` turns a visitor's answers into a plan and sends it through the same `/api/contact` route as the contact form. `/start?service=agentic-ai` opens it with that service chosen.
+- Search (the icon in the header, or Ctrl/Command + K) runs in the browser on `/search.json`, which is made at build time.
 
 ## 3D on the site
 

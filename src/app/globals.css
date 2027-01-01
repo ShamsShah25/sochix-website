@@ -83,3 +83,23 @@ body { background: var(--color-night); color: #fff; font-size: 1rem; line-height
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 .depth .layer { transform: translate3d(calc(var(--px, 0) * var(--z, 0) * -1px), calc(var(--py, 0) * var(--z, 0) * -0.6px), 0); transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+.select { appearance: none; padding-right: 2.75rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23b4bce4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; }
+
+/* Article text, made from the Markdown files in content/blog. */
+.prose { font-size: 1.125rem; line-height: 1.7; color: #d5daf5; overflow-wrap: break-word; }
+.prose > * + * { margin-top: 1.25rem; }
+.prose h2 { margin-top: 3rem; font-size: clamp(1.5rem, 1.35rem + 0.7vw, 2rem); line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; color: #fff; }
+.prose > h2:first-child { margin-top: 0; }
+.prose h3 { margin-top: 2rem; font-size: 1.25rem; font-weight: 600; color: #fff; }
+.prose strong { font-weight: 600; color: #fff; }
+.prose a { color: var(--color-ice); text-decoration: underline; text-underline-offset: 4px; }
+.prose ul, .prose ol { padding-left: 1.5rem; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li + li { margin-top: 0.5rem; }
+.prose li::marker { color: var(--color-ice); }
+.prose code { border-radius: 0.375rem; background: rgb(255 255 255 / 0.1); padding: 0.125rem 0.375rem; font-size: 0.95em; }
+.prose blockquote { border-left: 2px solid var(--color-electric); padding-left: 1.25rem; }
+/* The open search box is the only field in its window, and the caret shows where typing goes. */
+dialog [role="combobox"]:focus-visible { outline: none; }

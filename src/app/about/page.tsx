@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { photos } from "@/content/photos";
 import macro from "@/art/macro.webp";
 import { JsonLd } from "@/components/json-ld";
 import { Cofounder } from "@/components/sections/cofounder";
@@ -23,6 +24,7 @@ export default function AboutPage() {
           <p className="rise mt-6 max-w-[50ch] text-lead text-[#cdd4f6]">SochiX is an emerging technology company from Pakistan. We build websites, apps, AI agents, automation and secure systems for businesses here and abroad.</p>
         </div>
       </section>
+      <div className="shell pt-10"><div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-raise sm:aspect-[21/9]"><Image src={photos.night.src} alt={photos.night.alt} fill sizes="(min-width: 64rem) 80rem, 130vw" className="object-cover" /></div></div>
       <section aria-label="Vision and mission" className="section pb-0">
         <dl className="shell grid gap-10 lg:grid-cols-2 lg:gap-20">
           {[["Our vision", about.vision], ["Our mission", about.mission]].map(([t, d]) => <div key={t} className="reveal"><dt className="font-semibold text-ice">{t}</dt><dd className="mt-3 text-[clamp(1.5rem,1.2rem+1.3vw,2.25rem)] font-medium leading-[1.2] tracking-tight">{d}</dd></div>)}

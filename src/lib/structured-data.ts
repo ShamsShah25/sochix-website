@@ -1,9 +1,11 @@
 import { services, type Service } from "@/content/services";
+import type { Post } from "@/lib/blog";
 import { cofounder, founder, site } from "@/content/site";
 
 const id = (name: string) => `${site.url}/#${name}`;
 const areaServed = [{ "@type": "Country", name: "Pakistan" }, "Worldwide"];
 export const serviceUrl = (slug: string) => `${site.url}/services/${slug}`;
+export const postUrl = (slug: string) => `${site.url}/blog/${slug}`;
 
 const organization = {
   "@type": "Organization",
@@ -87,6 +89,21 @@ export function serviceData(s: Service) {
     breadcrumb(url, [["Services", `${site.url}/services`], [s.title, url]]),
     { "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: s.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   );
+}
+
+export const blogData = (description: string, posts: Post[]) => pageData("CollectionPage", "/blog", "Blog", description, {
+  "@type": "Blog", "@id": `${site.url}/blog#blog`, name: `${site.name} blog`, url: `${site.url}/blog`, description, publisher: { "@id": id("organization") },
+  blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: postUrl(p.slug), datePublished: p.date })),
+});
+
+export function postData(p: Post) {
+  const url = postUrl(p.slug);
+  return graph(organization, person, partner, website,
+    {
+      "@type": "BlogPosting", "@id": `${url}#post`, headline: p.title, description: p.description, url, mainEntityOfPage: url, datePublished: p.date, dateModified: p.date,
+      image: `${site.url}/og/${p.service}.jpg`, wordCount: p.words, articleSection: p.topic, inLanguage: "en", author: { "@id": id("organization") }, publisher: { "@id": id("organization") },
+    },
+    breadcrumb(url, [["Blog", `${site.url}/blog`], [p.title, url]]));
 }
 
 /** "<" is escaped so no text can close the script tag. */

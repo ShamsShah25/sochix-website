@@ -13,7 +13,7 @@ export function Founder({ full = false }: { full?: boolean }) {
   return (
     <section aria-labelledby="founder-title" className="section overflow-hidden">
       <div className="shell">
-        <Depth className="rim relative isolate overflow-hidden rounded-[2rem] bg-[radial-gradient(60%_90%_at_72%_45%,#2433d6_0%,#101a63_42%,#080d26_80%)] lg:min-h-[39rem]">
+        <Depth className="rim relative isolate overflow-hidden rounded-3xl bg-[radial-gradient(60%_90%_at_72%_45%,#2433d6_0%,#101a63_42%,#080d26_80%)] lg:min-h-[39rem]">
           <svg viewBox="0 0 90 100" aria-hidden="true" className="layer absolute -right-[6%] top-[-6%] -z-10 h-[112%] opacity-40 max-lg:opacity-25 [--z:18] max-lg:-right-1/3 max-lg:h-3/5"><path d="M32 100L51.62 66.17L35.62 38.58L0 100ZM90 0L58 0L47.75 17.67L63.75 45.25Z" fill="#3a49ff" /><path d="M90 100L76.75 100L18.75 0L32 0ZM58 100L71.25 100L54.38 70.91L47.75 82.33ZM13.25 0L0 0L26.25 45.25L32.87 33.83Z" fill="#19c9ea" /></svg>
           <div className="relative z-[1] p-6 pt-8 sm:p-10 lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:w-[56%] lg:flex-col lg:justify-between lg:p-14">
             <div>

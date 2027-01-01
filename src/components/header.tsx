@@ -3,6 +3,8 @@ import { Logo } from "@/components/brand/logo";
 import { MobileMenu } from "@/components/mobile-menu";
 import { ServicesMenu } from "@/components/services-menu";
 import { ButtonLink } from "@/components/ui/button";
+import { NavLink } from "@/components/nav-link";
+import { SiteSearch } from "@/components/search/site-search";
 import { nav } from "@/content/site-nav";
 
 export function Header() {
@@ -14,11 +16,12 @@ export function Header() {
           <ul className="flex items-center gap-1">
             {nav.map((n) => n.href === "/services"
               ? <ServicesMenu key={n.href} />
-              : <li key={n.href}><Link href={n.href} className="inline-flex min-h-11 items-center rounded-full px-4 text-[0.9375rem] font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white">{n.label}</Link></li>)}
+              : <li key={n.href}><NavLink href={n.href}>{n.label}</NavLink></li>)}
           </ul>
         </nav>
-        <div className="flex items-center gap-2">
-          <ButtonLink href="/contact" className="!min-h-11 !px-5 text-[0.9375rem]">Let&apos;s Talk</ButtonLink>
+        <div className="flex items-center gap-1 sm:gap-2">
+          <SiteSearch />
+          <ButtonLink href="/start" className="!min-h-11 !px-4 text-[0.9375rem] sm:!px-5">Start a Project</ButtonLink>
           <MobileMenu />
         </div>
       </div>

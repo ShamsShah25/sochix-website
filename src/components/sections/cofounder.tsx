@@ -12,7 +12,7 @@ export function Cofounder() {
   return (
     <section aria-labelledby="cofounder-title" className="section pt-0">
       <div className="shell">
-        <div className="rim reveal grid overflow-hidden rounded-[2rem] bg-linear-to-br from-[#18215c] to-deep lg:grid-cols-[0.8fr_1fr]">
+        <div className="rim reveal grid overflow-hidden rounded-3xl bg-linear-to-br from-[#18215c] to-deep lg:grid-cols-[0.8fr_1fr]">
           <Image src={photo} alt={`${cofounder.name}, co-founder of SochiX, in a black suit and round glasses`} sizes="(min-width: 64rem) 36rem, 100vw" className="aspect-square h-full w-full object-cover" />
           <div className="flex flex-col justify-between gap-6 p-6 sm:p-10 lg:p-14">
             <div>

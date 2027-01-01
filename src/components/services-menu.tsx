@@ -33,8 +33,8 @@ export function ServicesMenu() {
   };
 
   return (
-    <li ref={root} onPointerEnter={hover(true)} onPointerLeave={hover(false)} className="flex items-center rounded-full text-white/85 transition-colors hover:bg-white/10 hover:text-white">
-      <Link href="/services" className="inline-flex min-h-11 items-center rounded-full pl-4 pr-1 text-[0.9375rem] font-medium">Services</Link>
+    <li ref={root} onPointerEnter={hover(true)} onPointerLeave={hover(false)} className={`flex items-center rounded-full transition-colors hover:bg-white/10 hover:text-white ${path.startsWith("/services") ? "bg-white/10 text-white" : "text-white/80"}`}>
+      <Link href="/services" aria-current={path === "/services" ? "page" : undefined} className="inline-flex min-h-11 items-center rounded-full pl-4 pr-1 text-[0.9375rem] font-medium">Services</Link>
       <button ref={button} type="button" aria-expanded={open} aria-controls="services-menu" onClick={() => { window.clearTimeout(timer.current); setOpenOn(open ? null : path); }} className="grid h-11 w-9 place-items-center rounded-full">
         <ChevronDown className={`size-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" /><span className="sr-only">All services</span>
       </button>

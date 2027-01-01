@@ -4,6 +4,7 @@ import { LazyMotion, domAnimation, m, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { LIMITS, SERVICE_OPTIONS, validateContact, type ContactErrors, type ContactField } from "@/lib/contact";
+import { sendContact } from "@/lib/send-contact";
 
 const FIELDS: ContactField[] = ["name", "email", "company", "service", "message"];
 const control = "mt-2 block min-h-13 w-full rounded-xl border border-white/35 bg-night/70 px-4 py-3 text-base text-white transition-colors hover:border-white/60 aria-invalid:border-2 aria-invalid:border-danger";
@@ -34,34 +35,23 @@ export function ContactForm({ service = "" }: { service?: string }) {
     event.preventDefault();
     if (state === "sending") return;
     const values = Object.fromEntries(new FormData(event.currentTarget));
-    const { errors: found, ok } = validateContact(values);
+    const { data, errors: found, ok } = validateContact(values);
     setFailure("");
     if (!ok) return show(found);
     setErrors({});
     setState("sending");
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...values, elapsed: Math.round(performance.now() - openedAt.current) }),
-        signal: AbortSignal.timeout(20_000),
-      });
-      const result = await response.json().catch(() => ({}));
-      if (response.ok && result.ok) return setState("sent");
-      setState("idle");
-      if (result.errors) show(result.errors);
-      else setFailure(result.error ?? "Your message wasn't sent. Please try again in a minute.");
-    } catch {
-      setState("idle");
-      setFailure("We couldn't confirm your message was sent. Check your connection and try again.");
-    }
+    const result = await sendContact({ ...data, website: String(values.website ?? "") }, openedAt.current);
+    if (result.ok) return setState("sent");
+    setState("idle");
+    if (result.errors) show(result.errors);
+    else setFailure(result.failure ?? "");
   }
 
   if (state === "sent") {
     return (
       <LazyMotion features={domAnimation} strict>
         <m.div initial={{ opacity: 0, y: reduce ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0 : 0.3 }}
-          role="status" className="self-start rim rounded-[1.75rem] bg-raise p-7 sm:p-12">
+          role="status" className="self-start rim rounded-2xl bg-raise p-7 sm:p-12">
           <h3 ref={done} tabIndex={-1} className="text-h3 outline-none">Message received</h3>
           <p className="mt-3 max-w-[48ch] text-soft">Thank you. We&apos;ve saved your message and will reply to the email address you gave us.</p>
           <button type="button" onClick={() => { openedAt.current = performance.now(); setState("idle"); }}
@@ -81,13 +71,13 @@ export function ContactForm({ service = "" }: { service?: string }) {
   const label = "font-semibold";
 
   return (
-    <form ref={form} onSubmit={submit} noValidate method="post" aria-labelledby="contact-title" className="grid gap-5 self-start rounded-[1.75rem] rim bg-raise p-5 sm:grid-cols-2 sm:p-9">
+    <form ref={form} onSubmit={submit} noValidate method="post" aria-labelledby="contact-title" className="grid gap-5 self-start rounded-2xl rim bg-raise p-5 sm:grid-cols-2 sm:p-9">
       <div><label htmlFor="name" className={label}>Name</label><input {...field("name")} autoComplete="name" required maxLength={LIMITS.name} />{error("name")}</div>
       <div><label htmlFor="email" className={label}>Email</label><input {...field("email")} type="email" autoComplete="email" required maxLength={LIMITS.email} />{error("email")}</div>
       <div><label htmlFor="company" className={label}>Company <span className="font-normal text-soft">(optional)</span></label><input {...field("company")} autoComplete="organization" maxLength={LIMITS.company} />{error("company")}</div>
       <div>
         <label htmlFor="service" className={label}>Service required</label>
-        <select {...field("service")} required defaultValue={service}>
+        <select {...field("service")} className={`${control} select`} required defaultValue={service}>
           <option value="" disabled>Choose a service</option>
           {SERVICE_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
@@ -97,7 +87,7 @@ export function ContactForm({ service = "" }: { service?: string }) {
       {/* Hidden from people. Bots that fill every field give themselves away. */}
       <div className="absolute -left-[9999px]" aria-hidden="true"><label htmlFor="website">Leave this empty</label><input id="website" name="website" tabIndex={-1} autoComplete="off" /></div>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 sm:col-span-2">
-        <button type="submit" disabled={!ready || state === "sending"} className="min-h-13 rounded-full bg-electric px-8 font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_10px_40px_-8px_rgb(42_56_255/0.7)] transition-colors hover:bg-[#4350ff] disabled:cursor-progress disabled:bg-white/20 max-sm:w-full">
+        <button type="submit" disabled={!ready || state === "sending"} className="min-h-13 rounded-full bg-electric px-8 font-semibold text-white transition-colors hover:bg-[#4350ff] disabled:cursor-progress disabled:bg-white/20 max-sm:w-full">
           {state === "sending" ? "Sending…" : "Send message"}
         </button>
         <p className="text-[0.9375rem] text-soft">We use your details only to reply. <Link href="/privacy-policy" className="underline underline-offset-2 hover:text-white">Privacy policy</Link></p>

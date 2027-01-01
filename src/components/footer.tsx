@@ -11,10 +11,10 @@ export function Footer() {
   const out = { target: "_blank", rel: "noopener" };
   return (
     <footer className="border-t border-white/10 bg-deep">
-      <div className="shell grid gap-x-10 gap-y-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1.5fr_0.8fr_1fr] lg:py-20">
+      <div className="shell grid gap-x-10 gap-y-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.2fr_1.8fr_0.7fr_1fr] lg:py-20">
         <div><Logo light className="h-8" /><p className="mt-5 max-w-[26ch] text-lead text-soft">{site.tagline}</p><p className="mt-3 text-soft">Based in Pakistan, working worldwide.</p></div>
-        <nav aria-label="Services"><h2 className={title}>Services</h2><ul className="gap-x-6 lg:columns-2">{serviceLinks.map((s) => <li key={s.slug}><Link className={link} href={`/services/${s.slug}`} prefetch={false}>{s.title}</Link></li>)}</ul></nav>
-        <nav aria-label="Pages"><h2 className={title}>SochiX</h2><ul>{nav.map((n) => <li key={n.href}><Link className={link} href={n.href} prefetch={false}>{n.label}</Link></li>)}</ul></nav>
+        <nav aria-label="Services"><h2 className={title}>Services</h2><ul className="gap-x-6 lg:columns-2 [&>li]:break-inside-avoid">{serviceLinks.map((s) => <li key={s.slug}><Link className={link} href={`/services/${s.slug}`} prefetch={false}>{s.title}</Link></li>)}</ul></nav>
+        <nav aria-label="Pages"><h2 className={title}>SochiX</h2><ul>{[...nav, { label: "Plan your project", href: "/start" }].map((n) => <li key={n.href}><Link className={link} href={n.href} prefetch={false}>{n.label}</Link></li>)}</ul></nav>
         <div><h2 className={title}>Get in touch</h2><ul>
           <li><a className={link} href={whatsappUrl()} {...out}>Chat on WhatsApp</a></li>
           {site.email && <li><a className={link} href={`mailto:${site.email}`}>{site.email}</a></li>}

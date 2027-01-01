@@ -2,7 +2,7 @@
 
 import { Check, Mail, RefreshCw, Search } from "lucide-react";
 import Image, { type StaticImageData } from "next/image";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import app1 from "@/art/app1.webp";
 import app2 from "@/art/app2.webp";
 import chair from "@/art/chair.webp";
@@ -41,15 +41,40 @@ function Mobile() {
   return <div className={`${panel} flex items-start justify-center gap-4 overflow-hidden bg-[radial-gradient(70%_80%_at_50%_0%,#2433d6,transparent)] pb-0 sm:gap-10 sm:pb-0`}><div className="-mb-16 mt-6 sm:-mb-28"><Phone src={app1} alt="Example driver app: next delivery at 10:45, a map and a list of stops" /></div><div className="-mb-6 mt-16 sm:-mb-10 sm:mt-24"><Phone src={app2} alt="Example activity app: a weekly chart, tasks and messages" /></div></div>;
 }
 
-const agentSteps = ["Read the customer's message about order 1042", "Looked up the order and found the parcel delayed", "Wrote a reply with the new delivery date"];
+const cases = {
+  "Late parcel": { ask: "Where is my order? It was due yesterday.", steps: ["Read the message about order 1042", "Looked up the order and found the parcel delayed", "Wrote a reply with the new delivery date"], reply: "Hi Sara, your order 1042 was held up at the depot. It's now due on Thursday. Sorry for the wait." },
+  "Wrong size": { ask: "The shirt is too small. Can I swap it for a large?", steps: ["Read the message about order 1077", "Checked the return rules and found a large in stock", "Reserved one and wrote a reply"], reply: "Hi Bilal, yes. We've put a large aside for you. Hand the small one to the courier when it arrives." },
+  "Refund request": { ask: "I was charged twice. Please send my money back.", steps: ["Read the message about order 1103", "Compared the payments and found two for one order", "Stopped, because refunds need a person"], reply: "Hi Hina, you're right, we received two payments. A colleague is checking the refund now and will confirm it today." },
+};
 function Agentic() {
+  const [name, setName] = useState<keyof typeof cases>("Late parcel");
+  // -1 is not started. Each number after that is a finished step.
+  const [done, setDone] = useState(-1);
   const [approved, setApproved] = useState(false);
+  const { ask, steps, reply } = cases[name];
+  const ready = done === steps.length, running = done >= 0 && !ready;
+  useEffect(() => {
+    if (!running) return;
+    const timer = window.setTimeout(() => setDone(done + 1), 750);
+    return () => window.clearTimeout(timer);
+  }, [running, done]);
+  const reset = (next: keyof typeof cases) => { setName(next); setDone(-1); setApproved(false); };
   return (
-    <div className={`${panel} grid gap-7 lg:grid-cols-2`}>
-      <ol className="space-y-4">{agentSteps.map((s) => <li key={s} className="flex gap-3.5"><Check className="mt-0.5 size-5 shrink-0 text-ice" aria-hidden="true" />{s}</li>)}
-        <li className="flex gap-3.5 font-semibold" aria-live="polite">{approved ? <Check className="mt-0.5 size-5 shrink-0 text-ice" aria-hidden="true" /> : <span className="mt-0.5 grid size-5 shrink-0 place-items-center" aria-hidden="true"><span className="size-3 rounded-full bg-[#ffc46b]" /></span>}{approved ? "Approved by a person, then sent" : "Waiting for a person to approve"}</li></ol>
-      <div className="rounded-2xl bg-night/70 p-5"><p className="text-soft">Drafted reply</p><p className="mt-2 text-lg leading-snug">Hi Sara, your order 1042 was held up at the depot. It&apos;s now due on Thursday. Sorry for the wait.</p>
-        <button type="button" className={`mt-5 ${chip(!approved)}`} onClick={() => setApproved(!approved)}>{approved ? "Start again" : "Approve and send"}</button></div>
+    <div className={panel}>
+      <Choices label="Customer message" options={Object.keys(cases) as (keyof typeof cases)[]} value={name} onChange={reset} />
+      <div className="mt-6 grid gap-7 lg:grid-cols-2">
+        <div>
+          <p className="w-fit max-w-md rounded-2xl rounded-bl-sm bg-white/10 px-5 py-3.5 text-lg leading-snug">{ask}</p>
+          <ol className="mt-6 space-y-4" aria-live="polite">
+            {steps.map((s, i) => <li key={s} className={`flex gap-3.5 transition-colors ${done > i ? "" : "text-soft"}`}>{done > i ? <Check className="mt-0.5 size-5 shrink-0 text-ice" aria-hidden="true" /> : <span aria-hidden="true" className={`mt-1 size-4 shrink-0 rounded-full border-2 ${done === i ? "border-ice" : "border-white/25"}`} />}{done > i ? s : done === i ? "Working…" : `Step ${i + 1}`}</li>)}
+          </ol>
+        </div>
+        <div className="flex min-h-56 flex-col items-start rounded-2xl bg-night/70 p-5">
+          <p className="text-soft">{approved ? "Approved by a person, then sent" : ready ? "Waiting for a person to approve" : "Drafted reply"}</p>
+          <p className="mb-5 mt-2 text-lg leading-snug">{ready ? reply : running ? "The agent is working on it." : "Start the agent to see what it does with this message."}</p>
+          <button type="button" disabled={running} className={`mt-auto ${chip(!approved && !running)} disabled:opacity-60`} onClick={() => { if (!ready) setDone(0); else if (approved) reset(name); else setApproved(true); }}>{!ready ? "Start the agent" : approved ? "Start again" : "Approve and send"}</button>
+        </div>
+      </div>
     </div>
   );
 }
@@ -104,12 +129,15 @@ function Marketing() {
 const demos: Record<ServiceSlug, [title: string, text: string, view: () => ReactNode]> = {
   "web-development": ["One website, every screen", "Change the screen size and watch the layout rearrange itself.", Web],
   "mobile-app-development": ["Few screens, each with one job", "Two example apps: one for a delivery driver, one for a daily routine.", Mobile],
-  "agentic-ai": ["The agent does the work. You decide.", "An example support case. Approve the reply to see the last step.", Agentic],
+  "agentic-ai": ["The agent does the work. You decide.", "Pick a customer message, start the agent and approve its reply.", Agentic],
   "business-automation": ["One order, no copying", "An example workflow from the first click to the customer update.", Automation],
   cybersecurity: ["Findings you can act on", "Part of an example report. Filter it by risk.", Cyber],
   "software-development": ["Useful from the first release", "An example plan. Step through it to see the system grow.", Software],
   "digital-marketing": ["From a search to an enquiry", "The path we build and measure.", Marketing],
 };
+
+export const demoText = (slug: ServiceSlug) => [demos[slug][0], demos[slug][1]] as const;
+export function DemoView({ slug }: { slug: ServiceSlug }) { const View = demos[slug][2]; return <View />; }
 
 export function ServiceDemo({ slug }: { slug: ServiceSlug }) {
   const [title, text, View] = demos[slug];

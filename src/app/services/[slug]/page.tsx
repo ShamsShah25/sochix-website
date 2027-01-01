@@ -41,14 +41,14 @@ export default async function ServicePage({ params }: Props) {
           <Breadcrumb trail={[{ name: "Services", href: "/services" }, { name: s.title }]} />
           <h1 id="page-title" className="rise mt-4 text-h1 max-w-[13ch] lg:mt-6">{s.heading}</h1>
           <p className="rise mt-5 max-w-[40ch] text-lead text-[#cdd4f6]">{s.intro[0]}</p>
-          <div className="rise mt-8 flex flex-col gap-3 sm:flex-row"><ButtonLink href="#contact">Start a Project</ButtonLink><ButtonLink href={whatsappUrl(message)} variant="secondary"><WhatsAppIcon />Ask on WhatsApp</ButtonLink></div>
+          <div className="rise mt-8 flex flex-col gap-3 sm:flex-row"><ButtonLink href={`/start?service=${s.slug}`}>Start a Project</ButtonLink><ButtonLink href={whatsappUrl(message)} variant="secondary"><WhatsAppIcon />Ask on WhatsApp</ButtonLink></div>
         </div>
       </section>
 
       <section aria-labelledby="problems" className="section">
         <div className="shell">
           <h2 id="problems" className="text-h2">Problems we solve</h2>
-          <ul className="mt-9 grid gap-4 lg:grid-cols-3 lg:gap-5">{s.problems.map((p) => <li key={p.problem} className="rim reveal rounded-[1.75rem] bg-linear-to-b from-[#18215c] to-deep p-7 lg:min-h-60 lg:p-9"><h3 className="text-h3">{p.problem}</h3><p className="mt-3 text-soft">{p.answer}</p></li>)}</ul>
+          <ul className="mt-9 grid gap-4 lg:grid-cols-3 lg:gap-5">{s.problems.map((p) => <li key={p.problem} className="rim reveal rounded-2xl bg-linear-to-b from-[#18215c] to-deep p-7 lg:min-h-60 lg:p-9"><h3 className="text-h3">{p.problem}</h3><p className="mt-3 text-soft">{p.answer}</p></li>)}</ul>
         </div>
       </section>
 

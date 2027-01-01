@@ -24,7 +24,7 @@ export default function ServicesPage() {
       <ul className="shell pb-20 lg:pb-32">
         {services.map((s, i) => (
           <li key={s.slug} data-orbit-area className="group relative grid items-center gap-x-16 gap-y-6 border-t border-white/12 py-10 lg:grid-cols-2 lg:py-16">
-            <div className={`tile rim relative aspect-[4/3] overflow-hidden rounded-[1.75rem] sm:aspect-[3/2] ${i % 2 ? "lg:order-2" : ""}`}><Orbit slug={s.slug} still={art[s.slug]} alt={s.imageAlt} sizes="(min-width: 64rem) 42rem, 110vw" className="art absolute inset-0" preload={i === 0} /></div>
+            <div className={`tile rim relative aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[3/2] ${i % 2 ? "lg:order-2" : ""}`}><Orbit slug={s.slug} still={art[s.slug]} alt={s.imageAlt} sizes="(min-width: 64rem) 42rem, 110vw" className="art absolute inset-0" preload={i === 0} /></div>
             <div>
               <h2 className="text-h2"><Link href={`/services/${s.slug}`} prefetch={false} className="after:absolute after:inset-0 after:z-[4]">{s.title}</Link></h2>
               <p className="mt-4 max-w-[52ch] text-lead text-soft">{s.intro[0]}</p>

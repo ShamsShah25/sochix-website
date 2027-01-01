@@ -12,8 +12,8 @@ export function Hero() {
         <h1 id="hero-title" className="rise text-display"><span className="block lg:max-w-[8ch]">Building Intelligence.</span> <span className="block lg:max-w-[12ch]">Engineering the&nbsp;Future.</span></h1>
         <p className="rise mt-5 max-w-[46ch] lg:max-w-[33ch] xl:max-w-[46ch] text-lead text-[#cdd4f6] [animation-delay:80ms] lg:mt-7">We transform ambitious ideas into intelligent digital products through software engineering, AI, automation, and cybersecurity.</p>
         <div className="rise mt-7 flex flex-col gap-3 [animation-delay:160ms] sm:flex-row lg:mt-9">
-          <ButtonLink href="/contact">Start a Project</ButtonLink>
-          <ButtonLink href="#services" variant="secondary">Explore Our Capabilities</ButtonLink>
+          <ButtonLink href="/start">Start a Project</ButtonLink>
+          <ButtonLink href="#try-title" variant="secondary">Try What We Build</ButtonLink>
         </div>
       </div>
     </section>

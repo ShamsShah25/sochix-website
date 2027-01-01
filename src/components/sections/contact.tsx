@@ -1,4 +1,5 @@
 import { Mail } from "lucide-react";
+import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { site } from "@/content/site";
@@ -16,6 +17,7 @@ export function Contact({ service, title, text = "Rough notes are fine. We'll re
             <li><a href={whatsappUrl(message)} target="_blank" rel="noopener" className={option}><WhatsAppIcon className="size-7 shrink-0 text-[#25d366]" /><span className="font-semibold">Chat on WhatsApp<span className="block font-normal text-soft">Opens a chat with our team</span></span></a></li>
             {site.email && <li><a href={`mailto:${site.email}`} className={option}><Mail className="size-7 shrink-0 text-ice" aria-hidden="true" /><span className="font-semibold">Send an email<span className="block font-normal text-soft">{site.email}</span></span></a></li>}
           </ul>
+          {H === "h1" && <div className="mt-10 max-w-lg border-t border-white/15 pt-7"><h2 className="text-h3">What happens next</h2><ol className="mt-4 space-y-3 text-soft">{["We read your message and reply with any questions.", "We agree the plan, scope and price with you in writing.", "Work starts, and you see it early in small releases."].map((t, i) => <li key={t} className="flex gap-4"><span className="font-semibold text-ice">{i + 1}</span>{t}</li>)}</ol><p className="mt-6">Prefer to answer a few questions? <Link href="/start" className="font-semibold text-ice underline underline-offset-4">Use the project planner</Link></p></div>}
         </div>
         <ContactForm service={service} />
       </div>
