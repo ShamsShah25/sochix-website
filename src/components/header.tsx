@@ -21,7 +21,7 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-1 sm:gap-2">
           <SiteSearch />
-          <ButtonLink href="/start" className="!min-h-11 !px-4 text-[0.9375rem] sm:!px-5">Start a Project</ButtonLink>
+          <ButtonLink href="/start" className="!min-h-11 !px-4 text-[0.9375rem] !gap-0 whitespace-pre sm:!px-5">Start<span className="max-[24rem]:hidden"> a Project</span></ButtonLink>
           <MobileMenu />
         </div>
       </div>
